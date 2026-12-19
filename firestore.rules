@@ -1,0 +1,270 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedInVerified() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedInVerified() && request.auth.uid == userId;
+    }
+
+    function hasValidParentProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.uid == userId;
+    }
+
+    // --- Validation Blueprints (synchronized with firebase-blueprint.json) ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDocumentsList(items) {
+      return items is list
+        && items.size() <= 6
+        && (items.size() == 0 || (items[0] is string && items[0].size() <= 100));
+    }
+
+    function isValidChecklistDraft(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'folio',
+          'aliasTitle',
+          'state',
+          'municipality',
+          'approximateDate',
+          'documentsReady',
+          'notes',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'folio',
+          'aliasTitle',
+          'state',
+          'municipality',
+          'approximateDate',
+          'documentsReady',
+          'notes',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.folio is string
+        && data.folio.size() >= 10
+        && data.folio.size() <= 32
+        && data.folio.matches('^BORR-[A-Z]{2}-[A-Z0-9]{4}-[0-9]{3}$')
+        && data.aliasTitle is string
+        && data.aliasTitle.size() >= 3
+        && data.aliasTitle.size() <= 120
+        && data.state is string
+        && data.state.size() >= 2
+        && data.state.size() <= 40
+        && data.municipality is string
+        && data.municipality.size() >= 2
+        && data.municipality.size() <= 80
+        && data.approximateDate is string
+        && data.approximateDate.size() == 10
+        && data.approximateDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && isValidDocumentsList(data.documentsReady)
+        && data.notes is string
+        && data.notes.size() <= 1000
+        && (data.status == 'active' || data.status == 'archived')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDocumentAnalysis(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'title',
+          'resumen',
+          'nombreReferencia',
+          'fechaReferencia',
+          'entidadMunicipio',
+          'fuenteOCanal',
+          'inconsistenciasCount',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'title',
+          'resumen',
+          'nombreReferencia',
+          'fechaReferencia',
+          'entidadMunicipio',
+          'fuenteOCanal',
+          'inconsistenciasCount',
+          'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string
+        && data.title.size() >= 3
+        && data.title.size() <= 120
+        && data.resumen is string
+        && data.resumen.size() >= 1
+        && data.resumen.size() <= 600
+        && data.nombreReferencia is string
+        && data.nombreReferencia.size() <= 120
+        && data.fechaReferencia is string
+        && data.fechaReferencia.size() <= 120
+        && data.entidadMunicipio is string
+        && data.entidadMunicipio.size() <= 120
+        && data.fuenteOCanal is string
+        && data.fuenteOCanal.size() <= 120
+        && data.inconsistenciasCount is number
+        && data.inconsistenciasCount >= 0
+        && data.inconsistenciasCount <= 50
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/checklistDrafts/{draftId} ---
+      match /checklistDrafts/{draftId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(draftId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(draftId)
+          && isValidChecklistDraft(incoming())
+          && incoming().ownerId == userId
+          && incoming().status == 'active'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId);
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(draftId)
+          && isValidChecklistDraft(incoming())
+          && existing().ownerId == userId
+          && existing().status == 'active'
+          && incoming().ownerId == existing().ownerId
+          && incoming().folio == existing().folio
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId)
+          && (
+            (
+              incoming().status == 'active'
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'aliasTitle',
+                'state',
+                'municipality',
+                'approximateDate',
+                'documentsReady',
+                'notes',
+                'updatedAt'
+              ])
+            )
+            ||
+            (
+              incoming().status == 'archived'
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'status',
+                'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(draftId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/documentAnalyses/{analysisId} ---
+      match /documentAnalyses/{analysisId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(analysisId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(analysisId)
+          && isValidDocumentAnalysis(incoming())
+          && incoming().ownerId == userId
+          && incoming().createdAt == request.time
+          && hasValidParentProfile(userId);
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(analysisId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+      }
+    }
+  }
+}

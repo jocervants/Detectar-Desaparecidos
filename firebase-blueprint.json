@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de la persona autenticada para resguardar sus carpetas documentales locales sincronizadas.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre visible para saludar al usuario en su espacio privado.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor al crear el perfil."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en la última actualización."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "ChecklistDraft": {
+      "title": "ChecklistDraft",
+      "description": "Borrador privado de carpeta documental para preparar un reporte oficial sin exponer coordenadas ni datos sensibles.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario del borrador.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "folio": {
+          "type": "string",
+          "description": "Referencia organizativa interna del borrador (no oficial).",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^BORR-[A-Z]{2}-[A-Z0-9]{4}-[0-9]{3}$"
+        },
+        "aliasTitle": {
+          "type": "string",
+          "description": "Referencia breve asignada por la familia.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "state": {
+          "type": "string",
+          "description": "Entidad federativa de referencia.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "municipality": {
+          "type": "string",
+          "description": "Municipio o alcaldía de referencia.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "approximateDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Fecha aproximada de referencia en formato YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "documentsReady": {
+          "type": "array",
+          "description": "Lista acotada de hasta 6 documentos marcados como listos."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Notas organizativas no sensibles.",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"],
+          "description": "Estado del borrador; una vez archivado no admite ediciones."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en creación."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en actualización."
+        }
+      },
+      "required": [
+        "ownerId",
+        "folio",
+        "aliasTitle",
+        "state",
+        "municipality",
+        "approximateDate",
+        "documentsReady",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DocumentAnalysisRecord": {
+      "title": "DocumentAnalysisRecord",
+      "description": "Resultado estructurado privado guardado desde el Motor 2 (Análisis Documental) para revisión humana posterior.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario del registro.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Título breve del análisis guardado.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "resumen": {
+          "type": "string",
+          "description": "Resumen objetivo generado para revisión humana.",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "nombreReferencia": {
+          "type": "string",
+          "description": "Nombre o referencia mencionada en el texto público.",
+          "maxLength": 120
+        },
+        "fechaReferencia": {
+          "type": "string",
+          "description": "Fecha citada en el texto.",
+          "maxLength": 120
+        },
+        "entidadMunicipio": {
+          "type": "string",
+          "description": "Entidad y municipio mencionados.",
+          "maxLength": 120
+        },
+        "fuenteOCanal": {
+          "type": "string",
+          "description": "Institución, folio público o fuente citada.",
+          "maxLength": 120
+        },
+        "inconsistenciasCount": {
+          "type": "number",
+          "description": "Cantidad de posibles inconsistencias detectadas."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en creación."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "resumen",
+        "nombreReferencia",
+        "fechaReferencia",
+        "entidadMunicipio",
+        "fuenteOCanal",
+        "inconsistenciasCount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado del usuario autenticado; acceso exclusivo del propietario."
+    },
+    "/users/{userId}/checklistDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/ChecklistDraft" },
+      "description": "Subcolección privada de borradores de carpetas documentales vinculados al usuario propietario."
+    },
+    "/users/{userId}/documentAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/DocumentAnalysisRecord" },
+      "description": "Subcolección privada de resúmenes estructurados del Motor 2 guardados por el propietario."
+    }
+  }
+}

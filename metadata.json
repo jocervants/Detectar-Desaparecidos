@@ -1,0 +1,6 @@
+{
+  "name": "FARO México",
+  "description": "Sistema Nacional de Inteligencia Humanitaria para apoyar la búsqueda de personas desaparecidas con fuentes oficiales, análisis geoespacial responsable, orientación para familias e inteligencia artificial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
