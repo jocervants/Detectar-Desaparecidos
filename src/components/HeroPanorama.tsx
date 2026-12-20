@@ -78,7 +78,7 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
                 Inteligencia humanitaria para apoyar a las familias que buscan
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#43423E]">
-                FARO México organiza información pública verificable, orienta a familiares sobre canales oficiales, estudia cambios del paisaje con satélites abiertos y resguarda la privacidad en cada paso. No sustituye a las comisiones de búsqueda: fortalece su labor y la de los colectivos.
+                DondeEstás acompaña a las familias, organiza pistas y ayuda a dar visibilidad responsable a los casos. La tecnología trabaja detrás; al frente hay una experiencia sencilla, humana y respetuosa. La iniciativa ciudadana complementa, pero no sustituye, la búsqueda oficial.
               </p>
             </div>
 
@@ -92,10 +92,17 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
               </button>
               <button
                 type="button"
+                onClick={() => onNavigate('comunidad')}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#CFC9BC] bg-white px-5 py-2.5 text-sm font-medium text-[#1B1E23] transition-colors hover:bg-[#EFECE6] cursor-pointer whitespace-nowrap"
+              >
+                Compartir una alerta
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('metodologia')}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#CFC9BC] bg-white px-5 py-2.5 text-sm font-medium text-[#1B1E23] transition-colors hover:bg-[#EFECE6] cursor-pointer whitespace-nowrap"
               >
-                Conocer FARO-360
+                Conocer el proyecto
               </button>
             </div>
           </div>
