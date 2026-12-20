@@ -31,7 +31,7 @@ import {
 } from '../utils/localAi';
 
 export type IaTab = 'assistant' | 'document' | 'duplicates';
-type AiEngineMode = 'local' | 'qwen';
+type AiEngineMode = 'local' | 'qwen' | 'offline';
 
 interface ChatMessage {
   id: string;
@@ -70,6 +70,13 @@ const SAMPLE_CSV = `Nombre,Fecha,Estado,Municipio,Edad
 Ana Sofía Ruiz,2025-02-01,Nuevo León,Guadalupe,25-30 años
 Ana Sofia Ruis,2025-02-02,Nuevo León,Guadalupe,25-30 años
 Luis Fernando Peña,2025-01-19,Coahuila,Saltillo,35-40 años`;
+
+async function requestOfflineQwen(messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, json = false) {
+  const response = await fetch('http://127.0.0.1:8787/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, json }) });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error || 'No se pudo conectar con Qwen local.');
+  return String(data.reply || '');
+}
 
 export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) {
   const { user, authReady, authBusy, authError, signInWithGoogle, signOutUser } = useFirebaseAuth();
@@ -177,6 +184,15 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
 
     setChatLoading(true);
     try {
+      if (engineMode === 'offline') {
+        const reply = await requestOfflineQwen([
+          { role: 'system', content: 'Eres el asistente humanitario de FARO México. Habla en español cálido, claro y sin juzgar. Acompaña con calma, acepta que la persona puede desconocer datos y pregunta solo lo indispensable, una cosa a la vez. Ayuda a organizar información para localizar a una persona desaparecida. Nunca inventes datos, ubicaciones ni folios. No retrases un reporte por falta de documentos: indica que puede acudir de inmediato a la CNB, comisión local o fiscalía; ante peligro inmediato, 911. Protege datos personales y distingue información confirmada, aproximada y pendiente. No afirmes que el reporte quedó registrado oficialmente.' },
+          ...nextHistory.map((m) => ({ role: m.role, content: m.content })),
+          { role: 'user', content: text },
+        ]);
+        setMessages((prev) => [...prev, { id: 'a-' + Date.now(), role: 'assistant', content: reply, sourceNote: 'Qwen local · Ollama · En este dispositivo' }]);
+        return;
+      }
       const response = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -233,6 +249,15 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
     setDocLoading(true);
 
     try {
+      if (engineMode === 'offline') {
+        const raw = await requestOfflineQwen([
+          { role: 'system', content: 'Analiza el texto para revisión humana en FARO México. No inventes hechos. Devuelve JSON con claves resumen, nombreReferencia, fechaReferencia, entidadMunicipio, fuenteOCanal, datosFaltantes, inconsistencias, alertasPrivacidad y accionesSugeridas. Si falta un dato escribe No especificado. No repitas datos sensibles innecesariamente.' },
+          { role: 'user', content: trimmed },
+        ], true);
+        const parsed = JSON.parse(raw) as DocumentAnalysis;
+        setAnalysis({ ...parsed, engineLabel: 'Qwen local · Ollama' });
+        return;
+      }
       const response = await fetch('/api/analyze-document', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -336,7 +361,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
                 Asistencia inteligente y normalización documental
               </h1>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#43423E]">
-                El modo local ejecuta las herramientas directamente en tu navegador—sin créditos, sin costo y sin enviar notas externas. También puedes activar Qwen en servidor cuando esté configurado.
+                El modo básico funciona en el navegador. Qwen offline se ejecuta en tu propio equipo mediante Ollama; requiere instalar el modelo y arrancar el puente local. Qwen servidor es opcional.
               </p>
             </div>
 
@@ -360,6 +385,14 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
                 }`}
               >
                 Local gratuito (sin créditos)
+              </button>
+              <button
+                type="button"
+                onClick={() => { setEngineMode('offline'); setChatError(null); setDocError(null); }}
+                aria-pressed={engineMode === 'offline'}
+                className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${engineMode === 'offline' ? 'bg-white text-[#2F523E] shadow-sm' : 'text-[#43423E] hover:text-[#1B1E23]'}`}
+              >
+                Qwen offline (tu equipo)
               </button>
               <button
                 type="button"
