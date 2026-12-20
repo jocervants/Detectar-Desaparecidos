@@ -96,14 +96,14 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     title: 'Programa piloto propuesto en Nuevo León',
     keywords: ['nuevo leon', 'monterrey', 'nl', 'piloto', 'guadalupe', 'apodaca', 'noreste', 'clb'],
     answer:
-      'FARO México propone iniciar su programa piloto en Nuevo León para validar la metodología junto con colectivos, especialistas forenses y equipos de seguridad digital.\n\nEl enfoque del piloto se centra en la exactitud de datos públicos, la corrección de duplicados con revisión humana, la actualización de fichas públicas y la utilidad real para las familias antes de escalar a otras entidades.',
+      'SOSmx propone iniciar su programa piloto en Nuevo León para validar la metodología junto con colectivos, especialistas forenses y equipos de seguridad digital.\n\nEl enfoque del piloto se centra en la exactitud de datos públicos, la corrección de duplicados con revisión humana, la actualización de fichas públicas y la utilidad real para las familias antes de escalar a otras entidades.',
   },
   {
     id: 'duplicados',
     title: 'Cómo se manejan posibles duplicados',
     keywords: ['duplicado', 'duplicados', 'repetido', 'nombre', 'ortografia', 'acento', 'error', 'variante', 'normalizacion', 'registro', 'rnpdno'],
     answer:
-      'Cuando una misma persona aparece con pequeñas variantes (por ejemplo «Ma.» vs. «María», falta de acentos o un día de diferencia en el reporte), el Motor 1 local de FARO compara similitud ortográfica, entidad y cercanía temporal.\n\nNingún registro se fusiona ni elimina en automático: el sistema únicamente señala coincidencias sugeridas para que una persona capacitada las coteje con la fuente oficial.',
+      'Cuando una misma persona aparece con pequeñas variantes (por ejemplo «Ma.» vs. «María», falta de acentos o un día de diferencia en el reporte), el Motor 1 local de SOSmx compara similitud ortográfica, entidad y cercanía temporal.\n\nNingún registro se fusiona ni elimina en automático: el sistema únicamente señala coincidencias sugeridas para que una persona capacitada las coteje con la fuente oficial.',
   },
   {
     id: 'consulta-rnpdno',
@@ -126,10 +126,10 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'faro-gratis',
-    title: 'Cómo funciona el modo local gratuito de FARO',
+    title: 'Cómo funciona el modo local gratuito de SOSmx',
     keywords: ['gratis', 'gratuito', 'credito', 'creditos', 'local', 'caridad', 'donacion', 'offline', 'sin internet', 'costo', 'precio', 'faro'],
     answer:
-      'El modo local gratuito de FARO México funciona completamente dentro de tu navegador sin consumir créditos, sin cuotas y sin enviar tus notas a servicios externos.\n\nIncluye: orientación interactiva para familias (Motor 5), extracción y revisión de inconsistencias documentales (Motor 2), detección de posibles duplicados por similitud ortográfica (Motor 1), detector automático de datos sensibles y organizador de carpetas.',
+      'El modo local gratuito de SOSmx funciona completamente dentro de tu navegador sin consumir créditos, sin cuotas y sin enviar tus notas a servicios externos.\n\nIncluye: orientación interactiva para familias (Motor 5), extracción y revisión de inconsistencias documentales (Motor 2), detección de posibles duplicados por similitud ortográfica (Motor 1), detector automático de datos sensibles y organizador de carpetas.',
   },
   {
     id: 'derechos-acompanamiento',
@@ -489,7 +489,7 @@ export function analyzeDocumentLocal(text: string): LocalDocumentAnalysis {
 
 export function formatAnalysisAsPlainText(analysis: LocalDocumentAnalysis): string {
   const lines = [
-    'FARO México — Resumen documental para revisión humana',
+    'SOSmx — Resumen documental para revisión humana',
     `Motor: ${analysis.engineLabel}`,
     '',
     `Resumen: ${analysis.resumen}`,
