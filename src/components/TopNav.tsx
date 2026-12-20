@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Menu, X, MapPin, ArrowUpRight } from 'lucide-react';
 
 export type ViewId = 'panorama' | 'identidad' | 'metodologia' | 'satelite' | 'ia' | 'reportar' | 'comunidad';
 
@@ -10,9 +10,9 @@ interface TopNavProps {
 
 const NAV_ITEMS: Array<{ id: ViewId; label: string }> = [
   { id: 'panorama', label: 'Inicio' },
-  { id: 'identidad', label: 'Identidad' },
-  { id: 'satelite', label: 'Territorio' },
-  { id: 'ia', label: 'Inteligencia IA' },
+  { id: 'identidad', label: 'Buscar personas' },
+  { id: 'satelite', label: 'Mapa nacional' },
+  { id: 'ia', label: 'Asistente' },
   { id: 'reportar', label: 'Reportar' },
   { id: 'comunidad', label: 'Comunidad' },
 ];
@@ -36,10 +36,10 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
           className="group flex shrink-0 items-center gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B5F]"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173653] text-white shadow-[0_5px_14px_rgba(23,54,83,.2)] transition-transform group-hover:scale-105">
-            <ShieldCheck className="h-5 w-5" strokeWidth={2.1} />
+            <MapPin className="h-5 w-5" strokeWidth={2.1} />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-sans text-[19px] font-extrabold tracking-[-.055em] text-[#172B40]">SOS<span className="text-[#c52d3d]">MX</span></span>
+            <span className="font-sans text-[19px] font-extrabold tracking-[-.055em] text-[#172B40]" >SOS<span className="text-[#c52d3d]">mx</span></span>
             <span className="mt-1.5 text-[9px] font-semibold tracking-[.19em] text-[#66717D]">BUSCA · CONECTA · ENCUENTRA</span>
           </span>
         </button>
