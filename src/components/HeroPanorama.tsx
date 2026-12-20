@@ -191,7 +191,6 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
             <p className="mt-0.5 text-xs text-[#5C5A55]">Portal oficial SEGOB</p>
           </div>
         </div>
-      </section>
 
       {/* Interactive National Reference Map (32 Entities) */}
       <section className="border-t border-[#DED9CE] bg-[#EFECE6]/55 py-14 lg:py-20">
