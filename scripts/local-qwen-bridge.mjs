@@ -2,7 +2,7 @@ import http from 'node:http';
 const PORT = Number(process.env.QWEN_BRIDGE_PORT || 8787);
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434/api/chat';
 const MODEL = process.env.QWEN_LOCAL_MODEL || 'qwen2.5:3b';
-const ALLOWED = new Set(['https://dondeestas-wexicos-9628.vercel.app','https://dondeestas-seven.vercel.app','http://localhost:5173','http://127.0.0.1:5173']);
+const ALLOWED = new Set(['https://sosmx.vercel.app','https://dondeestas-wexicos-9628.vercel.app','https://dondeestas-seven.vercel.app','http://localhost:5173','http://127.0.0.1:5173']);
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   if (ALLOWED.has(origin)) {
@@ -37,4 +37,4 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify({error:error instanceof Error?error.message:'No se pudo consultar Ollama.'}));
   }
 });
-server.listen(PORT,'127.0.0.1',()=>{console.log('FARO Qwen local bridge: http://127.0.0.1:'+PORT);console.log('Modelo: '+MODEL+'. Mantén esta terminal abierta mientras uses Qwen offline.');});
+server.listen(PORT,'127.0.0.1',()=>{console.log('SOSmx Qwen local bridge: http://127.0.0.1:'+PORT);console.log('Modelo: '+MODEL+'. Mantén esta terminal abierta mientras uses Qwen offline.');});
