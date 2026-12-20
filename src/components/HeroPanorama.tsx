@@ -86,7 +86,7 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
               Porque en México, nadie debería <span className="text-[#c52d3d]">desaparecer.</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-[#425064] sm:text-lg">
-              Una plataforma ciudadana para buscar personas, compartir información útil y acompañar a las familias. Tecnología avanzada detrás; ayuda clara y humana al frente.
+              Un espacio ciudadano para consultar información, compartir pistas y acompañar a las familias con herramientas claras y accesibles.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={() => onNavigate('identidad')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#c52d3d] px-6 text-sm font-bold text-white shadow-[0_12px_28px_rgba(197,45,61,.22)] hover:bg-[#a92131]">
@@ -129,7 +129,15 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
                   <ShieldCheck className="h-6 w-6 shrink-0" />
                   <div><p className="text-xs font-bold">Apoyo con tecnología inteligente</p><p className="mt-0.5 text-[10px] leading-4">Organiza datos y ayuda a encontrar coincidencias para revisión.</p></div>
                 </div>
-                <div className="px-4 pb-4"><div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold text-[#25384d]">Casos recientes</p><button type="button" onClick={() => onNavigate("identidad")} className="text-[10px] font-bold text-[#c52d3d]">Ver búsqueda <ArrowUpRight className="inline h-3 w-3" /></button></div><div className="grid grid-cols-3 gap-2">{["Ficha de ejemplo","Ficha de ejemplo","Ficha de ejemplo"].map((label, index) => <button key={index} type="button" onClick={() => onNavigate("identidad")} className="rounded-xl border border-[#e0e5eb] bg-white p-2 text-center"><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e8edf3] text-[#173653]"><Users className="h-6 w-6" /></span><span className="mt-1 block text-[9px] font-bold text-[#24384e]">{label}</span><span className="mt-1 inline-block rounded-full bg-[#c52d3d] px-2 py-0.5 text-[8px] font-bold text-white">DEMO</span></button>)}</div></div>
+                <div className="px-4 pb-4">
+                  <p className="mb-3 text-xs font-bold text-[#25384d]">¿Qué necesitas hacer?</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" onClick={() => onNavigate("identidad")} className="rounded-xl border border-[#e0e5eb] bg-white p-3 text-left"><Search className="h-5 w-5 text-[#173653]" /><span className="mt-2 block text-[11px] font-bold text-[#24384e]">Consultar fichas</span><span className="mt-1 block text-[9px] leading-4 text-[#657184]">Buscar información disponible</span></button>
+                    <button type="button" onClick={() => onNavigate("reportar")} className="rounded-xl border border-[#e0e5eb] bg-white p-3 text-left"><Megaphone className="h-5 w-5 text-[#c52d3d]" /><span className="mt-2 block text-[11px] font-bold text-[#24384e]">Crear un reporte</span><span className="mt-1 block text-[9px] leading-4 text-[#657184]">Compartir información</span></button>
+                    <button type="button" onClick={() => onNavigate("comunidad")} className="rounded-xl border border-[#e0e5eb] bg-white p-3 text-left"><Users className="h-5 w-5 text-[#27765d]" /><span className="mt-2 block text-[11px] font-bold text-[#24384e]">Comunidad</span><span className="mt-1 block text-[9px] leading-4 text-[#657184]">Aportar una pista</span></button>
+                    <button type="button" onClick={() => onNavigate("ia")} className="rounded-xl border border-[#e0e5eb] bg-white p-3 text-left"><Heart className="h-5 w-5 text-[#c52d3d]" /><span className="mt-2 block text-[11px] font-bold text-[#24384e]">Asistente</span><span className="mt-1 block text-[9px] leading-4 text-[#657184]">Orientación y apoyo</span></button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
