@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type ViewId = 'panorama' | 'identidad' | 'metodologia' | 'satelite' | 'ia' | 'reportar';
+export type ViewId = 'panorama' | 'identidad' | 'metodologia' | 'satelite' | 'ia' | 'reportar' | 'comunidad';
 
 interface TopNavProps {
   activeView: ViewId;
@@ -14,6 +14,7 @@ const NAV_ITEMS: Array<{ id: ViewId; label: string }> = [
   { id: 'satelite', label: 'Satélite' },
   { id: 'ia', label: 'Asistente IA' },
   { id: 'reportar', label: 'Reportar' },
+  { id: 'comunidad', label: 'Comunidad' },
 ];
 
 export function TopNav({ activeView, onNavigate }: TopNavProps) {
