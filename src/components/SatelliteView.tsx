@@ -61,6 +61,11 @@ export function SatelliteView() {
               </p>
             </div>
           </div>
+          <div className="mt-7 max-w-4xl rounded-lg border border-[#C9D6E4] bg-[#EBF0F5] p-4 sm:p-5">
+            <p className="text-sm font-semibold text-[#1B3B5F]">¿Tienes información sobre un posible sitio?</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#43423E]">No necesitas interpretar imágenes ni investigar por tu cuenta. No ingreses al predio, no excaves ni muevas objetos. Conserva la distancia, evita compartir coordenadas públicamente y comunica la información a personal especializado.</p>
+            <a href="https://www.gob.mx/cnb" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#1B3B5F] hover:underline">Consultar a la Comisión Nacional de Búsqueda <ArrowUpRight className="h-4 w-4"/></a>
+          </div>
         </div>
       </section>
 
