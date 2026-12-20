@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Copy, HeartHandshake, MapPin, Radio, Share2, ShieldCheck } from 'lucide-react';
 
 type NoticeKind = 'persona' | 'pista' | 'hallazgo';
-const STORAGE_KEY = 'dondeestas_public_notice_drafts_v1';
+const STORAGE_KEY = 'sosmx_public_notice_drafts_v1';
+
+interface NoticeDraft { id: string; kind: NoticeKind; post: string; createdAt: string; status: 'borrador' }
 
 export function CommunityView() {
   const [kind, setKind] = useState<NoticeKind>('persona');
@@ -16,6 +18,15 @@ export function CommunityView() {
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+  const [drafts, setDrafts] = useState<NoticeDraft[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      setDrafts(Array.isArray(parsed) ? parsed : []);
+    } catch { setDrafts([]); }
+  }, []);
 
   const post = useMemo(() => {
     if (kind === 'persona') {
@@ -70,7 +81,7 @@ export function CommunityView() {
     setError('');
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Aviso comunitario · DondeEstás', text: post });
+        await navigator.share({ title: 'Aviso comunitario · SOSmx', text: post });
         setSaved(true);
       } catch (err) {
         if (err instanceof Error && err.name !== 'AbortError') setError('No se pudo abrir la opción de compartir.');
@@ -86,8 +97,9 @@ export function CommunityView() {
       const raw = localStorage.getItem(STORAGE_KEY);
       const items = raw ? JSON.parse(raw) : [];
       const safeItems = Array.isArray(items) ? items : [];
-      safeItems.unshift({ id: String(Date.now()), kind, post, createdAt: new Date().toISOString(), status: 'borrador' });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(safeItems.slice(0, 30)));
+      const next = [{ id: String(Date.now()), kind, post, createdAt: new Date().toISOString(), status: 'borrador' as const }, ...safeItems].slice(0, 30);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      setDrafts(next);
       setSaved(true);
       setError('');
     } catch {
@@ -99,7 +111,7 @@ export function CommunityView() {
     <div className="bg-[#FAF8F4] pb-20">
       <section className="border-b border-[#DED9CE] bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-wide text-[#5C5A55]">DONDEESTÁS · RED CIUDADANA</p>
+          <p className="text-xs font-semibold tracking-wide text-[#5C5A55]">SOSmx · RED CIUDADANA</p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight text-[#1B1E23]">Una comunidad que busca, informa y acompaña.</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#43423E]">Cuenta lo que sabes con palabras sencillas. La tecnología organiza la información; las personas revisan, cuidan y deciden qué puede hacerse público.</p>
           <div className="mt-7 flex flex-wrap gap-3 text-sm text-[#43423E]">
@@ -145,6 +157,12 @@ export function CommunityView() {
               <button type="button" onClick={copyPost} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#CFC9BC] px-4 py-2 text-sm font-semibold text-[#1B1E23] hover:bg-[#FAF8F4]"><Copy className="h-4 w-4"/> {copied ? 'Copiado' : 'Copiar aviso'}</button>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-[#5C5A55]">La opción de compartir abre las aplicaciones disponibles en tu dispositivo; no publica silenciosamente ni envía avisos a todas las redes. La publicación automática requiere cuentas institucionales autorizadas y conexión oficial con cada plataforma.</p>
+            <div className="mt-6 border-t border-[#EAE5DC] pt-4">
+              <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-bold text-[#1B1E23]">Mis borradores en este dispositivo</h3><span className="text-xs text-[#5C5A55]">{drafts.length}</span></div>
+              {drafts.length === 0 ? <p className="mt-2 text-xs text-[#5C5A55]">Aquí aparecerán los avisos que guardes para continuar después.</p> : (
+                <ul className="mt-3 space-y-2">{drafts.map((draft) => <li key={draft.id} className="flex items-center justify-between gap-3 rounded-lg bg-[#FAF8F4] p-3"><div className="min-w-0"><p className="truncate text-xs font-semibold text-[#1B1E23]">{draft.post.split('\\n')[0]}</p><p className="mt-1 text-[10px] text-[#5C5A55]">{new Date(draft.createdAt).toLocaleString('es-MX')}</p></div><button type="button" onClick={() => { setKind(draft.kind); setStory(draft.post); setError('Borrador cargado en el texto. Revísalo antes de compartir.'); }} className="shrink-0 rounded-md border border-[#CFC9BC] px-3 py-2 text-xs font-semibold">Cargar</button></li>)}</ul>
+              )}
+            </div>
           </div>
         </div>
 
