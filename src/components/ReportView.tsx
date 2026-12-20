@@ -220,7 +220,7 @@ export function ReportView() {
       <section className="border-b border-[#DED9CE] bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-medium text-[#5C5A55]">
-            FARO-ALERTA · Orientación segura y canales oficiales
+            SOSmx · APOYO A FAMILIAS · Orientación segura y canales oficiales
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight tracking-tight text-[#1B1E23]">
             Comienza a organizar la búsqueda, a tu ritmo
