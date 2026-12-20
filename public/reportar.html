@@ -1,0 +1,78 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reportar persona — FARO México</title>
+<meta name="description" content="Sube foto, nombre, edad y rasgos de una persona desaparecida, sin registro. Avisa si apareció o fue encontrada.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FAF8F4;color:#1B1E23;font-size:15.5px;line-height:1.45}
+header{background:#fff;border-bottom:1px solid #e8e2d6;padding:14px 16px;position:sticky;top:0}header a{color:#1B1E23;text-decoration:none;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:22px 0 8px}
+.card{background:#fff;border:1px solid #e8e2d6;border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #cfc8b8;border-radius:10px;font:inherit;background:#fff}
+button{background:#1B1E23;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;width:100%;margin-top:16px;cursor:pointer}
+button.sec{background:#fff;color:#1B1E23;border:1px solid #1B1E23}
+.aviso{background:#fff7e6;border:1px solid #f0d9a0;border-radius:12px;padding:12px}
+.ok{background:#e9f7ee;border:1px solid #a8d8b8;border-radius:12px;padding:12px;white-space:pre-wrap}
+.err{background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.persona{background:#fff;border:1px solid #e8e2d6;border-radius:14px;overflow:hidden}.persona img{width:100%;height:220px;object-fit:cover;display:block;background:#eee}
+.persona div{padding:10px}.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fdecec;color:#8a1f1f}
+.tag.verde{background:#e9f7ee;color:#166534}.oculto{position:absolute;left:-9999px}
+img#prev{max-width:100%;border-radius:12px;margin-top:8px;display:none}
+</style></head><body>
+<header><a href="/">← FARO México</a></header>
+<main>
+<h1>Reportar a una persona</h1>
+<p>Sin registro y sin cuenta. Tu reporte se revisa antes de publicarse, para evitar abusos y datos falsos.</p>
+<div class="aviso"><strong>Emergencias: <a href="tel:911">911</a></strong> · Denuncia anónima: <a href="tel:089">089</a><br>
+<strong>Comisión Nacional de Búsqueda (CNB), 24 h:</strong> <a href="tel:8000287783">800 028 7783</a> · <a href="tel:+525513099024">55 1309 9024</a> (también WhatsApp) · Internacional gratis: <a href="tel:+18552623109">1 855 262 3109</a><br>
+Reporte en línea CNB: <a href="https://comisionacionaldebusqueda.gob.mx/reporte-de-personas-desaparecidas/">comisionacionaldebusqueda.gob.mx</a><br>
+<small>Fuente: aviso oficial en el Diario Oficial de la Federación (SEGOB/CNB). No esperes 24, 48 ni 72 horas: la búsqueda inicia de inmediato.</small></div>
+
+<section class="card"><h2>Subir foto y datos</h2>
+<form id="f">
+<label>Foto de la persona<input type="file" id="foto" accept="image/*"></label><img id="prev" alt="Vista previa">
+<label>Nombre completo<input id="nombre" required maxlength="90" autocomplete="off"></label>
+<label>Edad<input id="edad" type="number" min="0" max="120" required></label>
+<label>Rasgos y señas distintivas<textarea id="rasgos" required maxlength="600" rows="3" placeholder="Estatura, complexión, cabello, tatuajes, cicatrices, ropa que llevaba…"></textarea></label>
+<label>Estado/entidad donde desapareció<input id="entidadDesaparicion" maxlength="60" placeholder="Ej. San Luis Potosí"></label>
+<label>Municipio donde desapareció<input id="municipioDesaparicion" maxlength="80" placeholder="Ej. Soledad de Graciano Sánchez"></label>
+<label>Estado del reporte<select id="estadoBusqueda"><option value="buscando">Se busca / desaparecida</option><option value="aparecido">Ya apareció</option><option value="encontrado">Fue encontrada</option></select></label>
+<div id="hallazgo" style="display:none">
+<label>¿En qué estado/entidad se encontró?<input id="entidadEncontrado" maxlength="60" placeholder="Ej. San Luis Potosí"></label>
+<label>¿En qué condición se encontró?<select id="condicion"><option value="">No se sabe / no decir</option><option value="con-vida-bien">Con vida, bien</option><option value="con-vida-atencion-medica">Con vida, con atención médica</option><option value="sin-vida-confirmado-autoridad">Sin vida, confirmado por autoridad</option><option value="no-se-sabe">No se sabe</option></select></label>
+</div>
+<label>Contacto (opcional, no se publica)<input id="contacto" maxlength="120" placeholder="Teléfono o correo para verificar el reporte"></label>
+<input class="oculto" id="website" tabindex="-1" autocomplete="off">
+<button>Enviar reporte</button><p id="msg"></p>
+</form></section>
+
+<section class="card"><h2>¿Ya apareció?</h2>
+<p>Con el folio y código que te dimos al reportar, avisa aquí.</p>
+<form id="f2">
+<label>Folio<input id="folio" required placeholder="VLV-…"></label>
+<label>Código<input id="codigo" required></label>
+<label>Nuevo estado<select id="estado2"><option value="aparecido">Ya apareció</option><option value="encontrado">Fue encontrada</option><option value="buscando">Sigue desaparecida</option></select></label>
+<label>¿En qué estado/entidad se encontró?<input id="entidad2" maxlength="60"></label>
+<label>Condición<select id="condicion2"><option value="">No se sabe / no decir</option><option value="con-vida-bien">Con vida, bien</option><option value="con-vida-atencion-medica">Con vida, con atención médica</option><option value="sin-vida-confirmado-autoridad">Sin vida, confirmado por autoridad</option><option value="no-se-sabe">No se sabe</option></select></label>
+<button class="sec">Avisar actualización</button><p id="msg2"></p>
+</form></section>
+
+<h2>Identificar por estado y municipio</h2>
+<section class="card"><label>Filtrar por estado/entidad<select id="fEstado"><option value="">Todos los estados</option></select></label>
+<label>Filtrar por municipio<input id="fMunicipio" placeholder="Escribe un municipio…"></label></section>
+<h2>Personas reportadas (publicadas tras revisión)</h2>
+<div class="grid" id="lista"><p>Cargando…</p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let fotoData=null;
+$('estadoBusqueda').onchange=e=>$('hallazgo').style.display=e.target.value==='buscando'?'none':'block';
+$('foto').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const max=800,sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);fotoData=c.toDataURL('image/jpeg',.82);$('prev').src=fotoData;$('prev').style.display='block';URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)};
+async function enviar(url,body,msg){msg.className='';msg.textContent='Enviando…';try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||'No se pudo enviar.');msg.className='ok';msg.textContent=d.mensaje+(d.folio?'\nFolio: '+d.folio+'\nCódigo: '+d.codigo:'');return true}catch(err){msg.className='err';msg.textContent=err.message;return false}}
+$('f').onsubmit=async e=>{e.preventDefault();if(await enviar('/api/reportes',{nombre:$('nombre').value,edad:$('edad').value,rasgos:$('rasgos').value,estadoBusqueda:$('estadoBusqueda').value,entidadEncontrado:$('entidadEncontrado').value,entidadDesaparicion:$('entidadDesaparicion').value,municipioDesaparicion:$('municipioDesaparicion').value,condicion:$('condicion').value,contacto:$('contacto').value,website:$('website').value,foto:fotoData},$('msg'))){e.target.reset();fotoData=null;$('prev').style.display='none';$('hallazgo').style.display='none'}};
+$('f2').onsubmit=async e=>{e.preventDefault();await enviar('/api/reportes/actualizar',{folio:$('folio').value,codigo:$('codigo').value,estadoBusqueda:$('estado2').value,entidadEncontrado:$('entidad2').value,condicion:$('condicion2').value},$('msg2'))};
+const cond={'con-vida-bien':'Con vida, bien','con-vida-atencion-medica':'Con vida, atención médica','sin-vida-confirmado-autoridad':'Sin vida, confirmado por autoridad','no-se-sabe':'Condición no especificada'};
+let TODOS=[];
+function pintar(){const fe=$('fEstado').value, fm=$('fMunicipio').value.trim().toLowerCase();const lista=TODOS.filter(r=>(!fe||r.entidadDesaparicion===fe||r.entidadEncontrado===fe)&&(!fm||(r.municipioDesaparicion||'').toLowerCase().includes(fm)));const l=$('lista');if(!lista.length){l.innerHTML='<p>No hay reportes publicados con ese filtro. Los nuevos aparecen tras revisión.</p>';return}l.innerHTML=lista.map(r=>'<article class="persona">'+(r.foto?'<img src="'+r.foto+'" alt="">':'')+'<div><span class="tag '+(r.estadoBusqueda==='buscando'?'':'verde')+'">'+(r.estadoBusqueda==='buscando'?'Se busca':r.estadoBusqueda==='aparecido'?'Ya apareció':'Encontrada')+'</span> <span class="tag verde"></span><h3></h3><p class="edad"></p><p class="rasgos"></p><p class="extra"></p></div></article>').join('');[...l.children].forEach((el,i)=>{const r=lista[i];el.querySelectorAll('.tag')[1].textContent=[r.municipioDesaparicion,r.entidadDesaparicion].filter(Boolean).join(', ')||'Sin lugar indicado';el.querySelector('h3').textContent=r.nombre;el.querySelector('.edad').textContent=r.edad+' años';el.querySelector('.rasgos').textContent=r.rasgos;el.querySelector('.extra').textContent=[r.entidadEncontrado?'Encontrada en: '+r.entidadEncontrado:'',cond[r.condicion]||''].filter(Boolean).join(' · ')})}
+$('fEstado').onchange=pintar;$('fMunicipio').oninput=pintar;
+fetch('/api/reportes').then(r=>r.json()).then(d=>{TODOS=d.reportes||[];const estados=[...new Set(TODOS.flatMap(r=>[r.entidadDesaparicion,r.entidadEncontrado]).filter(Boolean))].sort();for(const e of estados){const o=document.createElement('option');o.value=e;o.textContent=e;$('fEstado').appendChild(o)}pintar()}).catch(()=>$('lista').innerHTML='<p>No se pudo cargar la lista.</p>');
+</script></body></html>
