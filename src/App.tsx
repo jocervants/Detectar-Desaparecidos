@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { TopNav, type ViewId } from './components/TopNav';
 import { HeroPanorama } from './components/HeroPanorama';
+import { IdentityView } from './components/IdentityView';
 import { MethodologyView } from './components/MethodologyView';
 import { SatelliteView } from './components/SatelliteView';
 import { AssistantView, type IaTab } from './components/AssistantView';
@@ -25,6 +26,7 @@ export default function App() {
 
       <main className="flex-1">
         {activeView === 'panorama' && <HeroPanorama onNavigate={handleNavigate} />}
+        {activeView === 'identidad' && <IdentityView onNavigate={handleNavigate} />}
         {activeView === 'metodologia' && <MethodologyView onNavigate={handleNavigate} />}
         {activeView === 'satelite' && <SatelliteView />}
         {activeView === 'ia' && <AssistantView initialTab={iaTab} />}

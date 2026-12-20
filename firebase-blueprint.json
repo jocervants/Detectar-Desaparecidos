@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Perfil privado de la persona autenticada para resguardar sus carpetas documentales locales sincronizadas.",
+      "description": "Perfil privado de la persona autenticada para resguardar sus carpetas documentales y revisiones de FARO-IDENTIDAD.",
       "type": "object",
       "properties": {
         "uid": {
@@ -38,40 +38,34 @@
       "properties": {
         "ownerId": {
           "type": "string",
-          "description": "UID del propietario del borrador.",
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
         "folio": {
           "type": "string",
-          "description": "Referencia organizativa interna del borrador (no oficial).",
           "minLength": 10,
           "maxLength": 32,
           "pattern": "^BORR-[A-Z]{2}-[A-Z0-9]{4}-[0-9]{3}$"
         },
         "aliasTitle": {
           "type": "string",
-          "description": "Referencia breve asignada por la familia.",
           "minLength": 3,
           "maxLength": 120
         },
         "state": {
           "type": "string",
-          "description": "Entidad federativa de referencia.",
           "minLength": 2,
           "maxLength": 40
         },
         "municipality": {
           "type": "string",
-          "description": "Municipio o alcaldía de referencia.",
           "minLength": 2,
           "maxLength": 80
         },
         "approximateDate": {
           "type": "string",
           "format": "date",
-          "description": "Fecha aproximada de referencia en formato YYYY-MM-DD.",
           "minLength": 10,
           "maxLength": 10,
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
@@ -82,23 +76,19 @@
         },
         "notes": {
           "type": "string",
-          "description": "Notas organizativas no sensibles.",
           "maxLength": 1000
         },
         "status": {
           "type": "string",
-          "enum": ["active", "archived"],
-          "description": "Estado del borrador; una vez archivado no admite ediciones."
+          "enum": ["active", "archived"]
         },
         "createdAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Marca temporal del servidor en creación."
+          "format": "date-time"
         },
         "updatedAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Marca temporal del servidor en actualización."
+          "format": "date-time"
         }
       },
       "required": [
@@ -122,51 +112,42 @@
       "properties": {
         "ownerId": {
           "type": "string",
-          "description": "UID del propietario del registro.",
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
         "title": {
           "type": "string",
-          "description": "Título breve del análisis guardado.",
           "minLength": 3,
           "maxLength": 120
         },
         "resumen": {
           "type": "string",
-          "description": "Resumen objetivo generado para revisión humana.",
           "minLength": 1,
           "maxLength": 600
         },
         "nombreReferencia": {
           "type": "string",
-          "description": "Nombre o referencia mencionada en el texto público.",
           "maxLength": 120
         },
         "fechaReferencia": {
           "type": "string",
-          "description": "Fecha citada en el texto.",
           "maxLength": 120
         },
         "entidadMunicipio": {
           "type": "string",
-          "description": "Entidad y municipio mencionados.",
           "maxLength": 120
         },
         "fuenteOCanal": {
           "type": "string",
-          "description": "Institución, folio público o fuente citada.",
           "maxLength": 120
         },
         "inconsistenciasCount": {
-          "type": "number",
-          "description": "Cantidad de posibles inconsistencias detectadas."
+          "type": "number"
         },
         "createdAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Marca temporal del servidor en creación."
+          "format": "date-time"
         }
       },
       "required": [
@@ -180,6 +161,226 @@
         "inconsistenciasCount",
         "createdAt"
       ]
+    },
+    "NormalizedPerson": {
+      "title": "NormalizedPerson",
+      "description": "Registro normalizado de FARO-IDENTIDAD con nombre, fecha estandarizada y ubicación general (entidad/municipio) para cotejo humano de duplicados.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rawName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "normalizedName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "nameTokens": {
+          "type": "array",
+          "description": "Tokens normalizados del nombre (máximo 8)."
+        },
+        "rawDateInput": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+        },
+        "datePrecision": {
+          "type": "string",
+          "enum": ["exacta", "aproximada", "sin_fecha"]
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "municipality": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "normalizedLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["en_revision", "validado", "archivado"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "rawName",
+        "normalizedName",
+        "nameTokens",
+        "rawDateInput",
+        "eventDate",
+        "datePrecision",
+        "state",
+        "municipality",
+        "normalizedLocation",
+        "sourceRef",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DuplicateReview": {
+      "title": "DuplicateReview",
+      "description": "Cola de revisión humana en FARO-IDENTIDAD para confirmar o descartar un par de posibles registros duplicados.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordAId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordBId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordAName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "recordBName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "similarityScore": {
+          "type": "number"
+        },
+        "matchReasons": {
+          "type": "array",
+          "description": "Motivos explicativos del emparejamiento (máximo 6)."
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["pendiente", "confirmado_duplicado", "descartado"]
+        },
+        "reviewerNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "recordAId",
+        "recordBId",
+        "recordAName",
+        "recordBName",
+        "similarityScore",
+        "matchReasons",
+        "decision",
+        "reviewerNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProtectedTip": {
+      "title": "ProtectedTip",
+      "description": "Registro confidencial de orientación interna (NUNCA público). No almacena ni publica coordenadas precisas de posibles fosas ni identidades de testigos.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^RESG-[A-Z]{2}-[A-Z0-9]{4}-[0-9]{3}$"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "municipality": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["referencia_documental", "nota_publica", "testimonio_para_canalizar"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["pendiente_canalizacion", "canalizado_oficial"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "referenceCode",
+        "state",
+        "municipality",
+        "sourceType",
+        "summary",
+        "verificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -189,11 +390,23 @@
     },
     "/users/{userId}/checklistDrafts/{draftId}": {
       "schema": { "$ref": "#/entities/ChecklistDraft" },
-      "description": "Subcolección privada de borradores de carpetas documentales vinculados al usuario propietario."
+      "description": "Subcolección privada de borradores de carpetas documentales."
     },
     "/users/{userId}/documentAnalyses/{analysisId}": {
       "schema": { "$ref": "#/entities/DocumentAnalysisRecord" },
-      "description": "Subcolección privada de resúmenes estructurados del Motor 2 guardados por el propietario."
+      "description": "Subcolección privada de resúmenes estructurados del Motor 2."
+    },
+    "/users/{userId}/normalizedPersons/{personId}": {
+      "schema": { "$ref": "#/entities/NormalizedPerson" },
+      "description": "Registros normalizados de FARO-IDENTIDAD con nombres, fechas y ubicaciones generales."
+    },
+    "/users/{userId}/duplicateReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/DuplicateReview" },
+      "description": "Decisiones humanas sobre posibles pares duplicados en FARO-IDENTIDAD."
+    },
+    "/users/{userId}/protectedTips/{tipId}": {
+      "schema": { "$ref": "#/entities/ProtectedTip" },
+      "description": "Notas confidenciales de seguimiento previo a su canalización por vías oficiales (nunca expuestas públicamente)."
     }
   }
 }

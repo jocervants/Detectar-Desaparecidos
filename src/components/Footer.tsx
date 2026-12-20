@@ -31,6 +31,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
               <li>
+                <button type="button" onClick={() => go('identidad')} className="hover:text-[#1B3B5F] cursor-pointer">
+                  FARO-IDENTIDAD (registros)
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => go('metodologia')} className="hover:text-[#1B3B5F] cursor-pointer">
                   Metodología FARO-360
                 </button>

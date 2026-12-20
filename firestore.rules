@@ -154,6 +154,178 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidTokenList(items) {
+      return items is list
+        && items.size() >= 1
+        && items.size() <= 8
+        && items[0] is string
+        && items[0].size() <= 60;
+    }
+
+    function isValidNormalizedPerson(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'rawName',
+          'normalizedName',
+          'nameTokens',
+          'rawDateInput',
+          'eventDate',
+          'datePrecision',
+          'state',
+          'municipality',
+          'normalizedLocation',
+          'sourceRef',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'rawName',
+          'normalizedName',
+          'nameTokens',
+          'rawDateInput',
+          'eventDate',
+          'datePrecision',
+          'state',
+          'municipality',
+          'normalizedLocation',
+          'sourceRef',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.rawName is string
+        && data.rawName.size() >= 2
+        && data.rawName.size() <= 120
+        && data.normalizedName is string
+        && data.normalizedName.size() >= 2
+        && data.normalizedName.size() <= 120
+        && isValidTokenList(data.nameTokens)
+        && data.rawDateInput is string
+        && data.rawDateInput.size() <= 40
+        && data.eventDate is string
+        && data.eventDate.size() <= 10
+        && data.eventDate.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$')
+        && (data.datePrecision == 'exacta' || data.datePrecision == 'aproximada' || data.datePrecision == 'sin_fecha')
+        && data.state is string
+        && data.state.size() >= 2
+        && data.state.size() <= 40
+        && data.municipality is string
+        && data.municipality.size() >= 2
+        && data.municipality.size() <= 80
+        && data.normalizedLocation is string
+        && data.normalizedLocation.size() >= 2
+        && data.normalizedLocation.size() <= 120
+        && data.sourceRef is string
+        && data.sourceRef.size() >= 2
+        && data.sourceRef.size() <= 80
+        && (data.status == 'en_revision' || data.status == 'validado' || data.status == 'archivado')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReasonsList(items) {
+      return items is list
+        && items.size() <= 6
+        && (items.size() == 0 || (items[0] is string && items[0].size() <= 120));
+    }
+
+    function isValidDuplicateReview(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'recordAId',
+          'recordBId',
+          'recordAName',
+          'recordBName',
+          'similarityScore',
+          'matchReasons',
+          'decision',
+          'reviewerNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'recordAId',
+          'recordBId',
+          'recordAName',
+          'recordBName',
+          'similarityScore',
+          'matchReasons',
+          'decision',
+          'reviewerNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.recordAId)
+        && isValidId(data.recordBId)
+        && data.recordAId != data.recordBId
+        && data.recordAName is string
+        && data.recordAName.size() >= 2
+        && data.recordAName.size() <= 120
+        && data.recordBName is string
+        && data.recordBName.size() >= 2
+        && data.recordBName.size() <= 120
+        && data.similarityScore is number
+        && data.similarityScore >= 0
+        && data.similarityScore <= 100
+        && isValidReasonsList(data.matchReasons)
+        && (data.decision == 'pendiente' || data.decision == 'confirmado_duplicado' || data.decision == 'descartado')
+        && data.reviewerNote is string
+        && data.reviewerNote.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProtectedTip(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'referenceCode',
+          'state',
+          'municipality',
+          'sourceType',
+          'summary',
+          'verificationStatus',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'referenceCode',
+          'state',
+          'municipality',
+          'sourceType',
+          'summary',
+          'verificationStatus',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.referenceCode is string
+        && data.referenceCode.size() >= 10
+        && data.referenceCode.size() <= 32
+        && data.referenceCode.matches('^RESG-[A-Z]{2}-[A-Z0-9]{4}-[0-9]{3}$')
+        && data.state is string
+        && data.state.size() >= 2
+        && data.state.size() <= 40
+        && data.municipality is string
+        && data.municipality.size() >= 2
+        && data.municipality.size() <= 80
+        && (data.sourceType == 'referencia_documental' || data.sourceType == 'nota_publica' || data.sourceType == 'testimonio_para_canalizar')
+        && data.summary is string
+        && data.summary.size() >= 10
+        && data.summary.size() <= 600
+        && (data.verificationStatus == 'pendiente_canalizacion' || data.verificationStatus == 'canalizado_oficial')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection: /users/{userId} ---
     match /users/{userId} {
       allow get: if isOwner(userId) && isValidId(userId);
@@ -262,6 +434,157 @@ service cloud.firestore {
         allow delete: if isOwner(userId)
           && isValidId(userId)
           && isValidId(analysisId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/normalizedPersons/{personId} ---
+      match /normalizedPersons/{personId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(personId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(personId)
+          && isValidNormalizedPerson(incoming())
+          && incoming().ownerId == userId
+          && incoming().status == 'en_revision'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId);
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(personId)
+          && isValidNormalizedPerson(incoming())
+          && existing().ownerId == userId
+          && existing().status != 'archivado'
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId)
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            ||
+            (
+              existing().status == 'en_revision'
+              && incoming().status == 'en_revision'
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'rawName',
+                'normalizedName',
+                'nameTokens',
+                'rawDateInput',
+                'eventDate',
+                'datePrecision',
+                'state',
+                'municipality',
+                'normalizedLocation',
+                'sourceRef',
+                'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(personId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/duplicateReviews/{reviewId} ---
+      match /duplicateReviews/{reviewId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(reviewId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(reviewId)
+          && isValidDuplicateReview(incoming())
+          && incoming().ownerId == userId
+          && incoming().decision == 'pendiente'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId);
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(reviewId)
+          && isValidDuplicateReview(incoming())
+          && existing().ownerId == userId
+          && existing().decision == 'pendiente'
+          && incoming().ownerId == existing().ownerId
+          && incoming().recordAId == existing().recordAId
+          && incoming().recordBId == existing().recordBId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'decision',
+            'reviewerNote',
+            'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(reviewId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/protectedTips/{tipId} (STRICTLY PRIVATE - NEVER PUBLIC) ---
+      match /protectedTips/{tipId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(tipId)
+          && existing().ownerId == userId
+          && hasValidParentProfile(userId);
+
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(tipId)
+          && isValidProtectedTip(incoming())
+          && incoming().ownerId == userId
+          && incoming().verificationStatus == 'pendiente_canalizacion'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId);
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(tipId)
+          && isValidProtectedTip(incoming())
+          && existing().ownerId == userId
+          && existing().verificationStatus == 'pendiente_canalizacion'
+          && incoming().ownerId == existing().ownerId
+          && incoming().referenceCode == existing().referenceCode
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentProfile(userId)
+          && incoming().verificationStatus == 'canalizado_oficial'
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'verificationStatus',
+            'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(tipId)
           && existing().ownerId == userId
           && hasValidParentProfile(userId);
       }
