@@ -6,6 +6,7 @@ import { MethodologyView } from './components/MethodologyView';
 import { SatelliteView } from './components/SatelliteView';
 import { AssistantView, type IaTab } from './components/AssistantView';
 import { ReportView } from './components/ReportView';
+import { CommunityView } from './components/CommunityView';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         {activeView === 'satelite' && <SatelliteView />}
         {activeView === 'ia' && <AssistantView initialTab={iaTab} />}
         {activeView === 'reportar' && <ReportView />}
+        {activeView === 'comunidad' && <CommunityView />}
       </main>
 
       <Footer onNavigate={(view) => handleNavigate(view)} />
