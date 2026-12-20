@@ -129,7 +129,7 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
                   <ShieldCheck className="h-6 w-6 shrink-0" />
                   <div><p className="text-xs font-bold">Apoyo con tecnología inteligente</p><p className="mt-0.5 text-[10px] leading-4">Organiza datos y ayuda a encontrar coincidencias para revisión.</p></div>
                 </div>
-                <div className="px-4 pb-4"><p className="mb-2 text-xs font-bold text-[#25384d]">Estamos aquí para ayudar</p><div className="flex items-center gap-2 text-[10px] text-[#647184]"><Heart className="h-3.5 w-3.5 text-[#c52d3d]" /> Una comunidad que no deja de buscar.</div></div>
+                <div className="px-4 pb-4"><div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold text-[#25384d]">Casos recientes</p><button type="button" onClick={() => onNavigate("identidad")} className="text-[10px] font-bold text-[#c52d3d]">Ver búsqueda <ArrowUpRight className="inline h-3 w-3" /></button></div><div className="grid grid-cols-3 gap-2">{["Ficha de ejemplo","Ficha de ejemplo","Ficha de ejemplo"].map((label, index) => <button key={index} type="button" onClick={() => onNavigate("identidad")} className="rounded-xl border border-[#e0e5eb] bg-white p-2 text-center"><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e8edf3] text-[#173653]"><Users className="h-6 w-6" /></span><span className="mt-1 block text-[9px] font-bold text-[#24384e]">{label}</span><span className="mt-1 inline-block rounded-full bg-[#c52d3d] px-2 py-0.5 text-[8px] font-bold text-white">DEMO</span></button>)}</div></div>
               </div>
             </div>
           </div>
