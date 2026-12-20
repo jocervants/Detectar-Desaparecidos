@@ -39,7 +39,7 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
             <ShieldCheck className="h-5 w-5" strokeWidth={2.1} />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-sans text-[19px] font-extrabold tracking-[-.055em] text-[#172B40]">SOS<span className="text-[#A64E31]">MX</span></span>
+            <span className="font-sans text-[19px] font-extrabold tracking-[-.055em] text-[#172B40]">SOS<span className="text-[#c52d3d]">MX</span></span>
             <span className="mt-1.5 text-[9px] font-semibold tracking-[.19em] text-[#66717D]">BUSCA · CONECTA · ENCUENTRA</span>
           </span>
         </button>
@@ -60,7 +60,7 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
                 }`}
               >
                 {item.label}
-                {isActive && <span aria-hidden="true" className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-[#A64E31]" />}
+                {isActive && <span aria-hidden="true" className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-[#c52d3d]" />}
               </button>
             );
           })}
@@ -70,7 +70,7 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
           <button
             type="button"
             onClick={() => handleSelect('reportar')}
-            className="hidden min-h-[42px] items-center gap-2 rounded-xl bg-[#A64E31] px-4 text-[13px] font-bold text-white shadow-[0_5px_14px_rgba(166,78,49,.16)] transition-all hover:-translate-y-0.5 hover:bg-[#873D27] hover:shadow-[0_8px_18px_rgba(166,78,49,.22)] sm:inline-flex"
+            className="hidden min-h-[42px] items-center gap-2 rounded-xl bg-[#c52d3d] px-4 text-[13px] font-bold text-white shadow-[0_5px_14px_rgba(197,45,61,.16)] transition-all hover:-translate-y-0.5 hover:bg-[#a92131] hover:shadow-[0_8px_18px_rgba(197,45,61,.22)] sm:inline-flex"
           >
             Necesito ayuda
             <ArrowUpRight className="h-4 w-4" />
@@ -115,7 +115,7 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
             <button
               type="button"
               onClick={() => handleSelect('reportar')}
-              className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#A64E31] px-4 text-sm font-bold text-white shadow-sm"
+              className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#c52d3d] px-4 text-sm font-bold text-white shadow-sm"
             >
               Necesito ayuda
               <ArrowUpRight className="h-4 w-4" />
