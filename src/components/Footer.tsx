@@ -32,22 +32,22 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <button type="button" onClick={() => go('identidad')} className="hover:text-[#1B3B5F] cursor-pointer">
-                  FARO-IDENTIDAD (registros)
+                  Búsqueda y coincidencias
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => go('metodologia')} className="hover:text-[#1B3B5F] cursor-pointer">
-                  Metodología FARO-360
+                  Cómo funciona SOSmx
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => go('satelite')} className="hover:text-[#1B3B5F] cursor-pointer">
-                  Análisis satelital Sentinel-2
+                  Mapa nacional
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => go('ia')} className="hover:text-[#1B3B5F] cursor-pointer">
-                  Asistente e IA documental
+                  Asistente inteligente
                 </button>
               </li>
               <li>
