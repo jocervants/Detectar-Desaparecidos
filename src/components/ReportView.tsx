@@ -25,7 +25,7 @@ import {
   type SavedChecklistDraft,
 } from '../utils/faroLogic';
 
-const STORAGE_KEY = 'faro_mexico_checklist_drafts_v1';
+const STORAGE_KEY = 'sosmx_checklist_drafts_v1';
 
 const DOCUMENT_OPTIONS = [
   'Fotografía reciente y clara',
