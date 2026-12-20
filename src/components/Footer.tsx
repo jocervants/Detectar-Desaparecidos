@@ -99,6 +99,8 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-8 border-t border-[#DED9CE] pt-5 text-xs text-[#5C5A55]">
+          <p className="mb-3 font-semibold text-[#1B1E23]">Proyecto universitario · SOSmx</p>
+          <p className="mb-3">Diseño y desarrollo conceptual: <span className="font-semibold text-[#1B1E23]">Josué Cervantes Alvarado</span></p>
           Emergencias: <span className="font-mono font-medium text-[#1B1E23]">911</span> · Denuncia anónima:{' '}
           <span className="font-mono font-medium text-[#1B1E23]">089</span>
         </div>
