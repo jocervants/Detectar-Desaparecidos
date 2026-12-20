@@ -40,7 +40,7 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-sans text-[19px] font-extrabold tracking-[-.055em] text-[#172B40]">SOS<span className="text-[#A64E31]">MX</span></span>
-            <span className="mt-1.5 text-[9px] font-semibold tracking-[.19em] text-[#66717D]">FARO MÉXICO</span>
+            <span className="mt-1.5 text-[9px] font-semibold tracking-[.19em] text-[#66717D]">BUSCA · CONECTA · ENCUENTRA</span>
           </span>
         </button>
 
