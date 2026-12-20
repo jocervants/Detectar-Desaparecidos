@@ -51,7 +51,7 @@ export function ReportView() {
   const { user, authReady, authBusy, authError, signInWithGoogle, signOutUser } = useFirebaseAuth();
 
   const [aliasTitle, setAliasTitle] = useState('');
-  const [state, setState] = useState('Nuevo León');
+  const [state, setState] = useState('');
   const [municipality, setMunicipality] = useState('');
   const [approximateDate, setApproximateDate] = useState('');
   const [documentsReady, setDocumentsReady] = useState<string[]>([
@@ -131,10 +131,10 @@ export function ReportView() {
       try {
         await createChecklistDraft(user.uid, {
           folio,
-          aliasTitle,
-          state,
-          municipality,
-          approximateDate,
+          aliasTitle: aliasTitle.trim() || 'Reporte en preparación',
+          state: state || 'Por confirmar',
+          municipality: municipality.trim() || 'Por confirmar',
+          approximateDate: approximateDate || 'Por confirmar',
           documentsReady,
           notes,
         });
@@ -155,10 +155,10 @@ export function ReportView() {
     const newDraft: SavedChecklistDraft = {
       id: `${Date.now()}`,
       folio,
-      aliasTitle: aliasTitle.trim(),
-      state,
-      municipality: municipality.trim(),
-      approximateDate,
+      aliasTitle: aliasTitle.trim() || 'Reporte en preparación',
+      state: state || 'Por confirmar',
+      municipality: municipality.trim() || 'Por confirmar',
+      approximateDate: approximateDate || 'Por confirmar',
       documentsReady,
       notes: notes.trim(),
       createdAt: new Date().toLocaleDateString('es-MX', {
@@ -223,10 +223,10 @@ export function ReportView() {
             FARO-ALERTA · Orientación segura y canales oficiales
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight tracking-tight text-[#1B1E23]">
-            Reportar por vías oficiales y resguardar información sensible
+            Comienza a organizar la búsqueda, a tu ritmo
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#43423E]">
-            Para reportar una desaparición o aportar indicios sensibles, utiliza siempre canales oficiales protegidos. Nunca es necesario esperar 72 horas para iniciar un reporte.
+            No necesitas tener todos los datos ni reunir documentos para empezar. Cuéntanos lo que sabes, guarda un borrador y complétalo cuando puedas. Este espacio organiza información: no envía automáticamente un reporte a las autoridades.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -366,7 +366,7 @@ export function ReportView() {
                   htmlFor="draft-alias"
                   className="block text-sm font-medium text-[#1B1E23]"
                 >
-                  Referencia breve del borrador <span className="text-[#9A3F20]">*</span>
+                  ¿Cómo quieres identificar este borrador? (opcional)
                 </label>
                 <input
                   id="draft-alias"
@@ -377,7 +377,7 @@ export function ReportView() {
                     setAliasTitle(e.target.value);
                     if (errors.aliasTitle) setErrors((p) => ({ ...p, aliasTitle: '' }));
                   }}
-                  placeholder="Ej. Carpeta familiar Monterrey — revisión inicial"
+                  placeholder="Ej. Mi hermano / caso de mi familia / una persona que busco"
                   aria-invalid={Boolean(errors.aliasTitle)}
                   className="mt-1.5 w-full rounded-md border border-[#CFC9BC] px-3.5 py-2.5 text-sm text-[#1B1E23] focus:border-[#1B3B5F] focus:outline-none focus:ring-1 focus:ring-[#1B3B5F]"
                 />
@@ -394,7 +394,7 @@ export function ReportView() {
                     htmlFor="draft-state"
                     className="block text-sm font-medium text-[#1B1E23]"
                   >
-                    Entidad <span className="text-[#9A3F20]">*</span>
+                    Entidad (si la conoces)
                   </label>
                   <select
                     id="draft-state"
@@ -424,7 +424,7 @@ export function ReportView() {
                     htmlFor="draft-municipality"
                     className="block text-sm font-medium text-[#1B1E23]"
                   >
-                    Municipio <span className="text-[#9A3F20]">*</span>
+                    Municipio (si lo conoces)
                   </label>
                   <input
                     id="draft-municipality"
@@ -451,7 +451,7 @@ export function ReportView() {
                     htmlFor="draft-date"
                     className="block text-sm font-medium text-[#1B1E23]"
                   >
-                    Fecha aprox. <span className="text-[#9A3F20]">*</span>
+                    Fecha aproximada (si la recuerdas)
                   </label>
                   <input
                     id="draft-date"
@@ -502,7 +502,7 @@ export function ReportView() {
                   htmlFor="draft-notes"
                   className="block text-sm font-medium text-[#1B1E23]"
                 >
-                  Notas de seguimiento (no incluir teléfonos, correos ni coordenadas)
+                  Cuéntanos lo que recuerdas (opcional). Evita publicar teléfonos o domicilios.
                 </label>
                 <textarea
                   id="draft-notes"
@@ -510,7 +510,7 @@ export function ReportView() {
                   maxLength={1000}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ej. Pendiente solicitar copia del acta de inicio y actualizar fotografía."
+                  placeholder="Puedes escribirlo con tus palabras. Si no recuerdas una fecha o un lugar exacto, no pasa nada."
                   className="mt-1.5 w-full rounded-md border border-[#CFC9BC] px-3.5 py-2.5 text-sm text-[#1B1E23] focus:border-[#1B3B5F] focus:outline-none focus:ring-1 focus:ring-[#1B3B5F]"
                 />
               </div>
@@ -537,8 +537,8 @@ export function ReportView() {
                 {saving
                   ? 'Guardando…'
                   : isCloudMode
-                  ? 'Guardar en carpeta privada'
-                  : 'Guardar borrador local'}
+                  ? 'Guardar borrador privado'
+                  : 'Guardar mi borrador'}
               </button>
             </form>
           </div>
