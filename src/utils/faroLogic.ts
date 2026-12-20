@@ -191,31 +191,11 @@ export function detectSensitiveDataWarnings(text: string): string[] {
 }
 
 export function validateChecklistInput(input: ChecklistDraftInput): ChecklistValidationResult {
+  // Conserva borradores incompletos: la familia puede desconocer fecha, municipio o nombre completo.
   const errors: Record<string, string> = {};
-
-  if (!input.aliasTitle.trim() || input.aliasTitle.trim().length < 3) {
-    errors.aliasTitle = 'Escribe una referencia breve (mínimo 3 caracteres) para identificar este borrador local.';
-  }
-  if (!input.state.trim()) {
-    errors.state = 'Selecciona una entidad federativa.';
-  }
-  if (!input.municipality.trim()) {
-    errors.municipality = 'Indica el municipio o alcaldía correspondiente.';
-  }
-  if (!input.approximateDate.trim()) {
-    errors.approximateDate = 'Selecciona una fecha aproximada de referencia.';
-  }
-
-  const combinedText = `${input.aliasTitle} ${input.notes}`;
-  const privacyWarnings = detectSensitiveDataWarnings(combinedText);
-
-  return {
-    valid: Object.keys(errors).length === 0,
-    errors,
-    privacyWarnings,
-  };
+  const privacyWarnings = detectSensitiveDataWarnings(input.aliasTitle + ' ' + input.notes);
+  return { valid: true, errors, privacyWarnings };
 }
-
 export function computeAggregateSummary(states: StateRecord[], region: RegionKey) {
   const filtered = region === 'Todas' ? states : states.filter((s) => s.region === region);
   const count = filtered.length;
