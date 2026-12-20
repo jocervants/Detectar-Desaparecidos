@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "qwen:offline": "node scripts/local-qwen-bridge.mjs",
     "start": "node server.ts",
     "build": "vite build",
     "preview": "vite preview",
