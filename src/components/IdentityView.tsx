@@ -82,14 +82,14 @@ interface LocalProtectedTipRecord {
   createdAtLabel: string;
 }
 
-const LOCAL_PERSONS_KEY = 'faro_identidad_persons_v1';
-const LOCAL_REVIEWS_KEY = 'faro_identidad_reviews_v1';
-const LOCAL_TIPS_KEY = 'faro_identidad_tips_v1';
+const LOCAL_PERSONS_KEY = 'sosmx_identidad_persons_v1';
+const LOCAL_REVIEWS_KEY = 'sosmx_identidad_reviews_v1';
+const LOCAL_TIPS_KEY = 'sosmx_identidad_tips_v1';
 
 const DEMO_SEED_PERSONS: IdentityRecord[] = [
   buildNormalizedPerson({
     id: 'demo_nl_001',
-    rawName: 'María Elena Garza Morales',
+    rawName: 'PERSONA DE EJEMPLO 01',
     rawDateInput: '14 de marzo de 2025',
     state: 'Nuevo León',
     municipality: 'Monterrey',
@@ -98,7 +98,7 @@ const DEMO_SEED_PERSONS: IdentityRecord[] = [
   }),
   buildNormalizedPerson({
     id: 'demo_nl_002',
-    rawName: 'Ma. Elena Garza Moralez',
+    rawName: 'PERSONA DE EJEMPLO 02',
     rawDateInput: '15/03/2025',
     state: 'Nuevo León',
     municipality: 'Monterrey',
@@ -107,7 +107,7 @@ const DEMO_SEED_PERSONS: IdentityRecord[] = [
   }),
   buildNormalizedPerson({
     id: 'demo_nl_003',
-    rawName: 'José Antonio Treviño López',
+    rawName: 'PERSONA DE EJEMPLO 03',
     rawDateInput: '2025-02-08',
     state: 'Nuevo León',
     municipality: 'Guadalupe',
@@ -116,7 +116,7 @@ const DEMO_SEED_PERSONS: IdentityRecord[] = [
   }),
   buildNormalizedPerson({
     id: 'demo_co_004',
-    rawName: 'J. Antonio Trevino Lopez',
+    rawName: 'PERSONA DE EJEMPLO 04',
     rawDateInput: '2025',
     state: 'Coahuila',
     municipality: 'Saltillo',
