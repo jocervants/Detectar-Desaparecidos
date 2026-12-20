@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ShieldCheck, ArrowUpRight } from 'lucide-react';
 
 export type ViewId = 'panorama' | 'identidad' | 'metodologia' | 'satelite' | 'ia' | 'reportar' | 'comunidad';
 
@@ -9,10 +9,10 @@ interface TopNavProps {
 }
 
 const NAV_ITEMS: Array<{ id: ViewId; label: string }> = [
-  { id: 'panorama', label: 'Panorama' },
+  { id: 'panorama', label: 'Inicio' },
   { id: 'identidad', label: 'Identidad' },
-  { id: 'satelite', label: 'Satélite' },
-  { id: 'ia', label: 'Asistente IA' },
+  { id: 'satelite', label: 'Territorio' },
+  { id: 'ia', label: 'Inteligencia IA' },
   { id: 'reportar', label: 'Reportar' },
   { id: 'comunidad', label: 'Comunidad' },
 ];
@@ -27,17 +27,24 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DED9CE] bg-[#FAF8F4]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-[#D9E0E7] bg-[#FAF8F4]/90 shadow-[0_4px_24px_rgba(19,43,71,0.045)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
         <button
           type="button"
           onClick={() => handleSelect('panorama')}
-          className="font-serif text-xl font-semibold tracking-tight text-[#1B1E23] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B5F] rounded-sm"
+          aria-label="SOSMX, ir al inicio"
+          className="group flex shrink-0 items-center gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B5F]"
         >
-          FARO México
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173653] text-white shadow-[0_5px_14px_rgba(23,54,83,.2)] transition-transform group-hover:scale-105">
+            <ShieldCheck className="h-5 w-5" strokeWidth={2.1} />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="font-sans text-[19px] font-extrabold tracking-[-.055em] text-[#172B40]">SOS<span className="text-[#A64E31]">MX</span></span>
+            <span className="mt-1.5 text-[9px] font-semibold tracking-[.19em] text-[#66717D]">FARO MÉXICO</span>
+          </span>
         </button>
 
-        <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
             return (
@@ -46,31 +53,27 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B5F] rounded-sm ${
+                className={`relative rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'text-[#1B3B5F]'
-                    : 'text-[#5C5A55] hover:text-[#1B1E23]'
+                    ? 'bg-[#E9EFF4] text-[#173653]'
+                    : 'text-[#596675] hover:bg-[#F0EEE9] hover:text-[#172B40]'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#1B3B5F]"
-                  />
-                )}
+                {isActive && <span aria-hidden="true" className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-[#A64E31]" />}
               </button>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => handleSelect('reportar')}
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#1B3B5F] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#132B47] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B5F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
+            className="hidden min-h-[42px] items-center gap-2 rounded-xl bg-[#A64E31] px-4 text-[13px] font-bold text-white shadow-[0_5px_14px_rgba(166,78,49,.16)] transition-all hover:-translate-y-0.5 hover:bg-[#873D27] hover:shadow-[0_8px_18px_rgba(166,78,49,.22)] sm:inline-flex"
           >
-            Orientación urgente
+            Necesito ayuda
+            <ArrowUpRight className="h-4 w-4" />
           </button>
 
           <button
@@ -78,7 +81,7 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
             aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#DED9CE] text-[#1B1E23] md:hidden cursor-pointer hover:bg-[#EFECE6]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9E0E7] bg-white/80 text-[#173653] transition-colors hover:bg-[#E9EFF4] lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -88,9 +91,9 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
       {menuOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="border-t border-[#DED9CE] bg-[#FAF8F4] px-4 py-3 md:hidden"
+          className="border-t border-[#D9E0E7] bg-[#FAF8F4] px-4 pb-4 pt-3 shadow-lg lg:hidden"
         >
-          <div className="flex flex-col gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeView === item.id;
               return (
@@ -99,10 +102,10 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
                   type="button"
                   onClick={() => handleSelect(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center rounded-md px-3 text-left text-sm font-medium transition-colors ${
+                  className={`flex min-h-[46px] items-center rounded-xl px-4 text-left text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#EBF0F5] text-[#1B3B5F]'
-                      : 'text-[#1B1E23] hover:bg-[#EFECE6]'
+                      ? 'bg-[#E9EFF4] text-[#173653]'
+                      : 'text-[#263849] hover:bg-[#F0EEE9]'
                   }`}
                 >
                   {item.label}
@@ -112,9 +115,10 @@ export function TopNav({ activeView, onNavigate }: TopNavProps) {
             <button
               type="button"
               onClick={() => handleSelect('reportar')}
-              className="mt-2 flex min-h-[44px] items-center justify-center rounded-md bg-[#1B3B5F] px-4 text-sm font-medium text-white"
+              className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#A64E31] px-4 text-sm font-bold text-white shadow-sm"
             >
-              Orientación urgente
+              Necesito ayuda
+              <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>
         </nav>
