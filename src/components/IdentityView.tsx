@@ -9,6 +9,7 @@ import {
   Cloud,
   Copy,
   Database,
+  Download,
   FileCheck2,
   Lock,
   LogOut,
@@ -85,45 +86,6 @@ interface LocalProtectedTipRecord {
 const LOCAL_PERSONS_KEY = 'sosmx_identidad_persons_v1';
 const LOCAL_REVIEWS_KEY = 'sosmx_identidad_reviews_v1';
 const LOCAL_TIPS_KEY = 'sosmx_identidad_tips_v1';
-
-const DEMO_SEED_PERSONS: IdentityRecord[] = [
-  buildNormalizedPerson({
-    id: 'demo_nl_001',
-    rawName: 'PERSONA DE EJEMPLO 01',
-    rawDateInput: '14 de marzo de 2025',
-    state: 'Nuevo León',
-    municipality: 'Monterrey',
-    sourceRef: 'EJEMPLO-RNPDNO-01',
-    status: 'en_revision',
-  }),
-  buildNormalizedPerson({
-    id: 'demo_nl_002',
-    rawName: 'PERSONA DE EJEMPLO 02',
-    rawDateInput: '15/03/2025',
-    state: 'Nuevo León',
-    municipality: 'Monterrey',
-    sourceRef: 'EJEMPLO-BOLETIN-02',
-    status: 'en_revision',
-  }),
-  buildNormalizedPerson({
-    id: 'demo_nl_003',
-    rawName: 'PERSONA DE EJEMPLO 03',
-    rawDateInput: '2025-02-08',
-    state: 'Nuevo León',
-    municipality: 'Guadalupe',
-    sourceRef: 'EJEMPLO-PRENSA-03',
-    status: 'validado',
-  }),
-  buildNormalizedPerson({
-    id: 'demo_co_004',
-    rawName: 'PERSONA DE EJEMPLO 04',
-    rawDateInput: '2025',
-    state: 'Coahuila',
-    municipality: 'Saltillo',
-    sourceRef: 'EJEMPLO-REPORTE-04',
-    status: 'en_revision',
-  }),
-];
 
 const SOURCE_TYPE_LABELS: Record<CloudTipSourceType, string> = {
   referencia_documental: 'Referencia documental',
@@ -217,6 +179,7 @@ export function IdentityView({ onNavigate }: IdentityViewProps) {
   const isCloudMode = Boolean(user && user.emailVerified);
 
   const [tab, setTab] = useState<IdentityTab>('records');
+  const [personSearch, setPersonSearch] = useState('');
   const [cloudError, setCloudError] = useState<string | null>(null);
   const [loadingCloud, setLoadingCloud] = useState(false);
 
@@ -259,11 +222,11 @@ export function IdentityView({ onNavigate }: IdentityViewProps) {
 
   useEffect(() => {
     const storedPersons = loadJson<IdentityRecord[] | null>(LOCAL_PERSONS_KEY, null);
-    if (storedPersons && Array.isArray(storedPersons) && storedPersons.length > 0) {
+    if (storedPersons && Array.isArray(storedPersons)) {
       setLocalPersons(storedPersons);
     } else {
-      setLocalPersons(DEMO_SEED_PERSONS);
-      saveJson(LOCAL_PERSONS_KEY, DEMO_SEED_PERSONS);
+      setLocalPersons([]);
+      saveJson(LOCAL_PERSONS_KEY, []);
     }
     setLocalReviews(loadJson<LocalReviewRecord[]>(LOCAL_REVIEWS_KEY, []));
     setLocalTips(loadJson<LocalProtectedTipRecord[]>(LOCAL_TIPS_KEY, []));
@@ -334,6 +297,38 @@ export function IdentityView({ onNavigate }: IdentityViewProps) {
     }
     return map;
   }, [activeReviews]);
+
+  const filteredPersons = useMemo(() => {
+    const term = normalizeText(personSearch);
+    if (!term) return activePersons;
+    return activePersons.filter((person) =>
+      normalizeText([
+        person.rawName,
+        person.normalizedName,
+        person.state,
+        person.municipality,
+        person.sourceRef,
+        person.eventDate,
+      ].join(' ')).includes(term)
+    );
+  }, [activePersons, personSearch]);
+
+  const exportPersonsCsv = () => {
+    const headers = ['Nombre de referencia', 'Fecha', 'Entidad', 'Municipio', 'Referencia', 'Estado'];
+    const rows = filteredPersons.map((p) => [
+      p.rawName, p.rawDateInput, p.state, p.municipality, p.sourceRef, STATUS_LABELS[p.status],
+    ]);
+    const csv = [headers, ...rows].map((row) =>
+      row.map((value) => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')
+    ).join('\\r\\n');
+    const blob = new Blob(['\\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'SOSmx-registros-de-mi-espacio.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const pendingReviewsCount = activeReviews.filter((r) => r.decision === 'pendiente').length;
   const unqueuedCandidatesCount = candidatePairs.filter(
@@ -1024,12 +1019,12 @@ export function IdentityView({ onNavigate }: IdentityViewProps) {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE5DC] pb-4">
                 <div>
                   <h2 className="font-serif text-xl font-medium text-[#1B1E23]">
-                    {isCloudMode ? 'Registros en Firebase' : 'Registros normalizados (local)'}
+                    {isCloudMode ? 'Registros en Firebase' : 'Mis fichas de búsqueda (en este dispositivo)'}
                   </h2>
                   <p className="mt-0.5 text-xs text-[#5C5A55]">
                     {isCloudMode
-                      ? 'Solo visibles para tu cuenta autenticada.'
-                      : 'Incluye 4 registros sintéticos ilustrativos para probar la detección de duplicados.'}
+                      ? 'Datos privados de tu cuenta autenticada; no son un registro nacional compartido.'
+                      : 'Datos guardados únicamente en este dispositivo. No se publican ni se comparten con otras familias.'}
                   </p>
                 </div>
                 {isCloudMode && activePersons.length === 0 && (
@@ -1044,11 +1039,25 @@ export function IdentityView({ onNavigate }: IdentityViewProps) {
                 )}
               </div>
 
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <input
+                  type="search"
+                  value={personSearch}
+                  onChange={(e) => setPersonSearch(e.target.value)}
+                  placeholder="Buscar por nombre, municipio, estado o referencia"
+                  aria-label="Buscar en mis registros"
+                  className="min-h-11 min-w-0 flex-1 rounded-md border border-[#CFC9BC] px-3 text-sm focus:border-[#1B3B5F] focus:outline-none"
+                />
+                <button type="button" onClick={exportPersonsCsv} disabled={filteredPersons.length === 0} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#1B3B5F] px-3 text-xs font-semibold text-[#1B3B5F] disabled:opacity-40">
+                  <Download className="h-4 w-4" /> Exportar CSV
+                </button>
+              </div>
+              <p className="mt-2 text-xs text-[#5C5A55]">{filteredPersons.length} de {activePersons.length} registros · La exportación incluye solo los resultados visibles de tu espacio.</p>
               {isCloudMode && loadingCloud ? (
                 <p className="mt-6 text-sm text-[#5C5A55]">Cargando registros privados…</p>
               ) : activePersons.length === 0 ? (
                 <p className="mt-6 text-sm text-[#5C5A55]">
-                  Aún no hay registros normalizados. Agrega el primero en el formulario de la izquierda.
+                  Aún no hay registros. Agrega una ficha real o importa información pública que tengas autorización para utilizar.
                 </p>
               ) : (
                 <div className="mt-4 overflow-x-auto">
@@ -1063,7 +1072,7 @@ export function IdentityView({ onNavigate }: IdentityViewProps) {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#EAE5DC]">
-                      {activePersons.map((p) => (
+                      {filteredPersons.map((p) => (
                         <tr key={p.id} className={p.status === 'archivado' ? 'opacity-65' : ''}>
                           <td className="px-3 py-3 align-top">
                             <p className="font-medium text-[#1B1E23]">{p.rawName}</p>
