@@ -68,7 +68,7 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
     <div className="bg-[#FAF8F4]">
       {/* SOSmx citizen-first landing hero */}
       <section className="relative isolate overflow-hidden bg-[#f8f7f4]">
-        <div className="absolute inset-0 -z-10 opacity-25">
+        <div className="absolute inset-0 -z-10 opacity-45">
           <img src={IMAGE_ASSETS.hero} alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#f8f7f4] via-[#f8f7f4]/95 to-[#f8f7f4]/65" />
         </div>
@@ -198,7 +198,7 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-[#5C5A55]">
-                FARO-GEO · Espacio público agregado (sin coordenadas confidenciales)
+                SOSmx · MAPA NACIONAL · Espacio público agregado (sin coordenadas confidenciales)
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#1B1E23]">
                 Panorama territorial por entidad federativa
@@ -401,7 +401,7 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
               Combinar inteligencia artificial, imágenes satelitales abiertas y cartografía ayuda a ordenar archivos dispersos y reducir duplicidades. Sin embargo, ningún algoritmo puede confirmar la existencia de una fosa clandestina ni sustituir el trabajo forense e institucional.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#43423E]">
-              El valor de FARO México se mide por su exactitud, la tranquilidad que ofrece a las familias y el respeto estricto a la seguridad de quienes buscan—no por la cantidad de ubicaciones que señale.
+              El valor de SOSmx se mide por su exactitud, la tranquilidad que ofrece a las familias y el respeto estricto a la seguridad de quienes buscan—no por la cantidad de ubicaciones que señale.
             </p>
 
             <div className="mt-7 flex items-start gap-3 rounded-lg border border-[#DED9CE] bg-[#EFECE6]/60 p-4">
