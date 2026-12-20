@@ -31,7 +31,7 @@ import {
 } from '../utils/localAi';
 
 export type IaTab = 'assistant' | 'document' | 'duplicates';
-type AiEngineMode = 'local' | 'gemini';
+type AiEngineMode = 'local' | 'qwen';
 
 interface ChatMessage {
   id: string;
@@ -195,7 +195,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
           id: `a-${Date.now()}`,
           role: 'assistant',
           content: data.reply,
-          sourceNote: 'Gemini en servidor (opcional)',
+          sourceNote: 'Qwen en servidor',
         },
       ]);
     } catch (err: unknown) {
@@ -244,7 +244,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
       }
       setAnalysis({
         ...(data.analysis as DocumentAnalysis),
-        engineLabel: 'Gemini en servidor (opcional)',
+        engineLabel: 'Qwen en servidor',
       });
     } catch (err: unknown) {
       setDocError(
@@ -336,7 +336,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
                 Asistencia inteligente y normalización documental
               </h1>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#43423E]">
-                El modo local ejecuta las herramientas directamente en tu navegador—sin créditos, sin costo y sin enviar notas externas. Opcionalmente puedes activar Gemini en servidor cuando esté configurado.
+                El modo local ejecuta las herramientas directamente en tu navegador—sin créditos, sin costo y sin enviar notas externas. También puedes activar Qwen en servidor cuando esté configurado.
               </p>
             </div>
 
@@ -364,18 +364,18 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
               <button
                 type="button"
                 onClick={() => {
-                  setEngineMode('gemini');
+                  setEngineMode('qwen');
                   setChatError(null);
                   setDocError(null);
                 }}
-                aria-pressed={engineMode === 'gemini'}
+                aria-pressed={engineMode === 'qwen'}
                 className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                  engineMode === 'gemini'
+                  engineMode === 'qwen'
                     ? 'bg-white text-[#1B3B5F] shadow-sm'
                     : 'text-[#43423E] hover:text-[#1B1E23]'
                 }`}
               >
-                Gemini (opcional)
+                Qwen (servidor)
               </button>
             </div>
           </div>
@@ -446,7 +446,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
                 <span className="text-xs text-[#2F523E]">
                   {engineMode === 'local'
                     ? 'Modo local gratuito activo · 0 créditos'
-                    : 'Modo Gemini en servidor (opcional)'}
+                    : 'Modo Qwen en servidor'}
                 </span>
               </div>
 
@@ -579,7 +579,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-medium text-[#5C5A55]">
-                      Motor 2 · {engineMode === 'local' ? 'Local gratuito (sin créditos)' : 'Gemini opcional'}
+                      Motor 2 · {engineMode === 'local' ? 'Local gratuito (sin créditos)' : 'Qwen en servidor'}
                     </p>
                     <h2 className="font-serif text-xl font-medium text-[#1B1E23]">
                       Extracción y revisión documental
