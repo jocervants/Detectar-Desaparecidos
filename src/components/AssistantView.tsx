@@ -94,7 +94,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
       id: 'welcome',
       role: 'assistant',
       content:
-        'Hola. Soy el asistente informativo de FARO México. Por defecto opero en modo local gratuito dentro de tu navegador (sin consumir créditos ni enviar tus mensajes). Puedo orientarte sobre reportes oficiales, documentos útiles, seguridad digital y el alcance de Sentinel-2.',
+        'Hola. Soy el asistente informativo de SOSmx. Por defecto opero en modo local gratuito dentro de tu navegador (sin consumir créditos ni enviar tus mensajes). Puedo orientarte sobre reportes oficiales, documentos útiles, seguridad digital y el alcance de Sentinel-2.',
       sourceNote: 'Modo local gratuito · 0 créditos',
     },
   ]);
@@ -186,7 +186,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
     try {
       if (engineMode === 'offline') {
         const reply = await requestOfflineQwen([
-          { role: 'system', content: 'Eres el asistente humanitario de FARO México. Habla en español cálido, claro y sin juzgar. Acompaña con calma, acepta que la persona puede desconocer datos y pregunta solo lo indispensable, una cosa a la vez. Ayuda a organizar información para localizar a una persona desaparecida. Nunca inventes datos, ubicaciones ni folios. No retrases un reporte por falta de documentos: indica que puede acudir de inmediato a la CNB, comisión local o fiscalía; ante peligro inmediato, 911. Protege datos personales y distingue información confirmada, aproximada y pendiente. No afirmes que el reporte quedó registrado oficialmente.' },
+          { role: 'system', content: 'Eres el asistente humanitario de SOSmx. Habla en español cálido, claro y sin juzgar. Acompaña con calma, acepta que la persona puede desconocer datos y pregunta solo lo indispensable, una cosa a la vez. Ayuda a organizar información para localizar a una persona desaparecida. Nunca inventes datos, ubicaciones ni folios. No retrases un reporte por falta de documentos: indica que puede acudir de inmediato a la CNB, comisión local o fiscalía; ante peligro inmediato, 911. Protege datos personales y distingue información confirmada, aproximada y pendiente. No afirmes que el reporte quedó registrado oficialmente.' },
           ...nextHistory.map((m) => ({ role: m.role, content: m.content })),
           { role: 'user', content: text },
         ]);
@@ -251,7 +251,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
     try {
       if (engineMode === 'offline') {
         const raw = await requestOfflineQwen([
-          { role: 'system', content: 'Analiza el texto para revisión humana en FARO México. No inventes hechos. Devuelve JSON con claves resumen, nombreReferencia, fechaReferencia, entidadMunicipio, fuenteOCanal, datosFaltantes, inconsistencias, alertasPrivacidad y accionesSugeridas. Si falta un dato escribe No especificado. No repitas datos sensibles innecesariamente.' },
+          { role: 'system', content: 'Analiza el texto para revisión humana en SOSmx. No inventes hechos. Devuelve JSON con claves resumen, nombreReferencia, fechaReferencia, entidadMunicipio, fuenteOCanal, datosFaltantes, inconsistencias, alertasPrivacidad y accionesSugeridas. Si falta un dato escribe No especificado. No repitas datos sensibles innecesariamente.' },
           { role: 'user', content: trimmed },
         ], true);
         const parsed = JSON.parse(raw) as DocumentAnalysis;
@@ -353,7 +353,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
       <section className="border-b border-[#DED9CE] bg-white py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-medium text-[#5C5A55]">
-            FARO-IA · Prioridad gratuita sin límite de créditos
+            SOSmx IA · Prioridad gratuita sin límite de créditos
           </p>
           <div className="mt-3 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -415,7 +415,7 @@ export function AssistantView({ initialTab = 'assistant' }: AssistantViewProps) 
 
           <div
             role="tablist"
-            aria-label="Motores disponibles de FARO-IA"
+            aria-label="Motores disponibles de SOSmx IA"
             className="mt-8 inline-flex flex-wrap items-center gap-1 rounded-lg bg-[#EFECE6] p-1"
           >
             <button
