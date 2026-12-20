@@ -16,9 +16,9 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif text-lg font-semibold text-[#1B1E23]">FARO México</p>
+            <p className="font-serif text-lg font-semibold text-[#1B1E23]">SOSmx</p>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-[#5C5A55]">
-              Prototipo demostrativo de plataforma humanitaria abierta. No sustituye a la Comisión Nacional de Búsqueda, fiscalías ni peritajes forenses. Los mapas y registros de demostración son referenciales e ilustrativos.
+              Plataforma ciudadana de apoyo a la búsqueda y organización responsable de información. La tecnología ayuda a encontrar coincidencias y ordenar pistas; los datos de demostración se identifican como tales y los reportes oficiales deben canalizarse por las vías correspondientes.
             </p>
           </div>
 
