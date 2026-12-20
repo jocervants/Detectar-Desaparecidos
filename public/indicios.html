@@ -1,0 +1,111 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indicios y avistamientos — FARO México</title>
+<meta name="description" content="Reporta un avistamiento o indicio con foto, lugar y fecha. Solo se muestran indicios con confianza de 95/100 o más según el método declarado.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FAF8F4;color:#1B1E23;font-size:15.5px;line-height:1.45}
+header{background:#fff;border-bottom:1px solid #e8e2d6;padding:14px 16px;position:sticky;top:0}header a{color:#1B1E23;text-decoration:none;font-weight:700;margin-right:14px}
+main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:22px 0 8px}
+.card{background:#fff;border:1px solid #e8e2d6;border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #cfc8b8;border-radius:10px;font:inherit;background:#fff}
+button{background:#1B1E23;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;width:100%;margin-top:16px;cursor:pointer}
+button.sec{background:#fff;color:#1B1E23;border:1px solid #1B1E23}
+.aviso{background:#fff7e6;border:1px solid #f0d9a0;border-radius:12px;padding:12px}
+.metodo{background:#eef4ff;border:1px solid #b9cdf2;border-radius:12px;padding:12px}
+.ok{background:#e9f7ee;border:1px solid #a8d8b8;border-radius:12px;padding:12px;white-space:pre-wrap}
+.err{background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.indicio{background:#fff;border:1px solid #e8e2d6;border-radius:14px;overflow:hidden}.indicio img{width:100%;height:200px;object-fit:cover;display:block;background:#eee}
+.indicio div{padding:10px}.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:#e9f7ee;color:#166534;margin:2px 2px 2px 0}
+.tag.rojo{background:#fdecec;color:#8a1f1f}.oculto{position:absolute;left:-9999px}
+img#prev{max-width:100%;border-radius:12px;margin-top:8px;display:none}
+#mapa{width:100%;height:auto;background:#eef4ff;border:1px solid #b9cdf2;border-radius:14px}
+small{color:#555}
+</style></head><body>
+<header><a href="/">← FARO México</a><a href="/reportar.html">Reportar persona</a></header>
+<main>
+<h1>Indicios y avistamientos</h1>
+<p>¿Viste a alguien que podría ser una persona desaparecida, su ropa, un objeto o un vehículo relacionado? Repórtalo aquí, sin registro. <strong>No te acerques ni te pongas en riesgo.</strong></p>
+<div class="aviso"><strong>Emergencias: <a href="tel:911">911</a></strong> · Denuncia anónima: <a href="tel:089">089</a><br>
+<strong>Comisión Nacional de Búsqueda (CNB), 24 h:</strong> <a href="tel:8000287783">800 028 7783</a><br>
+<small>Si la persona está en peligro ahora, llama primero al 911. Este apartado no sustituye a la autoridad ni localiza a nadie por sí solo.</small></div>
+
+<section class="metodo"><h2 style="margin-top:0">Método de confianza: solo 95/100 o más</h2>
+<p>Para no difundir datos falsos, <strong>solo se muestran públicamente los indicios con puntaje de evidencia de 95/100 o más</strong>. Los demás quedan en revisión y no se publican.</p>
+<ul>
+<li>Moderación humana aprobada: 25 puntos</li>
+<li>Foto del indicio: 15 puntos</li>
+<li>Estado y municipio coinciden con un reporte aprobado de persona buscada: 20 puntos</li>
+<li>Nombre o folio coincide con ese reporte: 15 puntos</li>
+<li>Al menos 3 rasgos distintivos coinciden con ese reporte: 15 puntos</li>
+<li>Fecha, hora y lugar de referencia concretos y coherentes: 10 puntos</li>
+</ul>
+<p><small>Este puntaje es un filtro de evidencia declarado, <strong>no una probabilidad estadística calibrada ni certeza absoluta</strong>. Una coincidencia no confirma identidad ni ubicación: la verificación final es de la familia y la autoridad. No se inventan ubicaciones ni fosas: el mapa solo usa lugares y coordenadas que la gente reportó y que pasaron moderación.</small></p>
+</section>
+
+<section class="card"><h2>Reportar un indicio</h2>
+<form id="f">
+<label>Tipo de indicio<select id="tipo"><option value="avistamiento">Avistamiento de una persona</option><option value="foto-camara">Foto o cámara</option><option value="ropa-objeto">Ropa u objeto</option><option value="vehiculo">Vehículo relacionado</option><option value="ultimo-lugar">Último lugar visto</option><option value="otro">Otro indicio</option></select></label>
+<label>Foto del indicio (si tienes)<input type="file" id="foto" accept="image/*"></label><img id="prev" alt="Vista previa">
+<label>¿A quién podría corresponder? Nombre (si lo sabes)<input id="nombre" maxlength="90" placeholder="Nombre de la persona buscada"></label>
+<label>Folio del reporte en FARO (si lo sabes)<input id="folio" maxlength="40" placeholder="VLV-…"></label>
+<label>Qué viste, con detalle<textarea id="descripcion" required maxlength="800" rows="3" placeholder="Qué, quién, cómo iba vestido, hacia dónde iba… Solo lo que viste, sin suposiciones."></textarea></label>
+<label>Rasgos o señas que coinciden<textarea id="rasgos" maxlength="600" rows="2" placeholder="Tatuajes, cicatrices, estatura, cabello, ropa…"></textarea></label>
+<label>Estado/entidad<input id="entidad" required maxlength="60" placeholder="Ej. San Luis Potosí"></label>
+<label>Municipio<input id="municipio" required maxlength="80" placeholder="Ej. Soledad de Graciano Sánchez"></label>
+<label>Lugar de referencia<input id="lugar" required maxlength="160" placeholder="Calle, colonia, carretera, plaza… lo que tú viste"></label>
+<label>Fecha y hora en que lo viste<input id="fechaVista" type="datetime-local" required></label>
+<button type="button" class="sec" id="ubicacion">Usar mi ubicación aproximada (opcional)</button>
+<p><small id="ubicacionMsg">Solo si estás en el lugar y aceptas compartirla. Se redondea a ~1 km y no se publica sin moderación ni sin alcanzar 95/100.</small></p>
+<label>Contacto (opcional, no se publica)<input id="contacto" maxlength="120" placeholder="Teléfono o correo para verificar"></label>
+<input class="oculto" id="website" tabindex="-1" autocomplete="off">
+<button>Enviar indicio a revisión</button><p id="msg"></p>
+</form></section>
+
+<h2>Mapa de indicios (solo ≥95/100)</h2>
+<section class="card">
+<svg id="mapa" viewBox="0 0 640 420" role="img" aria-label="Mapa esquemático de México con indicios reportados"></svg>
+<p><small>Mapa esquemático. Cada punto es un indicio reportado por una persona, aprobado en moderación y con puntaje ≥95/100. Sin puntos inventados: si un indicio no trae coordenadas reportadas, aparece en la lista por estado/municipio, no en el mapa.</small></p>
+<div id="porLugar"></div>
+</section>
+
+<h2>Indicios con confianza ≥95/100</h2>
+<section class="card"><label>Filtrar por estado/entidad<select id="fEstado"><option value="">Todos los estados</option></select></label>
+<label>Filtrar por municipio<input id="fMunicipio" placeholder="Escribe un municipio…"></label>
+<label>Buscar por rasgos<input id="fRasgos" placeholder="Ej. tatuaje, gorra roja…"></label></section>
+<div class="grid" id="lista"><p>Cargando…</p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let fotoData=null, lat=null, lng=null;
+$('foto').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const max=800,sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);fotoData=c.toDataURL('image/jpeg',.82);$('prev').src=fotoData;$('prev').style.display='block';URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)};
+$('ubicacion').onclick=()=>{if(!navigator.geolocation){$('ubicacionMsg').textContent='Tu navegador no permite ubicación.';return}navigator.geolocation.getCurrentPosition(p=>{lat=Math.round(p.coords.latitude*100)/100;lng=Math.round(p.coords.longitude*100)/100;$('ubicacionMsg').textContent='Ubicación aproximada guardada para revisión (redondeada a ~1 km).'},()=>{$('ubicacionMsg').textContent='No se compartió ubicación. Puedes enviar el indicio solo con estado, municipio y lugar de referencia.'})};
+$('f').onsubmit=async e=>{e.preventDefault();const msg=$('msg');msg.className='';msg.textContent='Enviando…';
+try{const r=await fetch('/api/indicios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tipo:$('tipo').value,nombre:$('nombre').value,folio:$('folio').value,descripcion:$('descripcion').value,rasgos:$('rasgos').value,entidad:$('entidad').value,municipio:$('municipio').value,lugar:$('lugar').value,fechaVista:$('fechaVista').value,lat,lng,contacto:$('contacto').value,website:$('website').value,foto:fotoData})});
+const d=await r.json();if(!r.ok)throw new Error(d.error||'No se pudo enviar.');
+msg.className='ok';msg.textContent=d.mensaje+'\nFolio del indicio: '+d.folio;e.target.reset();fotoData=null;lat=null;lng=null;$('prev').style.display='none';
+}catch(err){msg.className='err';msg.textContent=err.message}};
+const TIPOS={avistamiento:'Avistamiento','foto-camara':'Foto o cámara','ropa-objeto':'Ropa u objeto',vehiculo:'Vehículo','ultimo-lugar':'Último lugar visto',otro:'Otro indicio'};
+let TODOS=[];
+// Mapa esquemático: marco de México lon -118..-86, lat 14..33. Solo puntos reportados.
+function pintarMapa(){const svg=$('mapa');const X=lon=>((lon+118)/32)*640, Y=la=>420-((la-14)/19)*420;
+let s='<rect width="640" height="420" fill="#eef4ff"/><text x="16" y="28" font-size="15" font-weight="700" fill="#1B1E23">México — indicios ≥95/100</text>';
+const conPunto=TODOS.filter(i=>typeof i.lat==='number'&&typeof i.lng==='number');
+if(!conPunto.length)s+='<text x="16" y="60" font-size="14" fill="#555">Aún no hay indicios ≥95/100 con coordenadas reportadas.</text>';
+for(const i of conPunto)s+='<circle cx="'+X(i.lng).toFixed(1)+'" cy="'+Y(i.lat).toFixed(1)+'" r="7" fill="#8a1f1f" stroke="#fff" stroke-width="2"><title></title></circle>';
+svg.innerHTML=s;[...svg.querySelectorAll('circle')].forEach((c,idx)=>{const i=conPunto[idx];c.querySelector('title').textContent=(TIPOS[i.tipo]||i.tipo)+' · '+i.municipio+', '+i.entidad+' · '+i.confianza+'/100'});
+const grupos={};for(const i of TODOS){const k=i.entidad+' · '+i.municipio;grupos[k]=(grupos[k]||0)+1}
+$('porLugar').innerHTML=Object.keys(grupos).length?'<p><strong>Por estado y municipio:</strong></p><ul>'+Object.entries(grupos).sort().map(([k,v])=>'<li></li>').join('')+'</ul>':'<p>Sin indicios ≥95/100 todavía. No se muestran los de menor puntaje para no difundir datos falsos.</p>';
+[...$('porLugar').querySelectorAll('li')].forEach((li,idx)=>{const [k,v]=Object.entries(grupos).sort()[idx];li.textContent=k+': '+v+' indicio(s) ≥95/100'});}
+function pintar(){const fe=$('fEstado').value,fm=$('fMunicipio').value.trim().toLowerCase(),fr=$('fRasgos').value.trim().toLowerCase();
+const lista=TODOS.filter(i=>(!fe||i.entidad===fe)&&(!fm||i.municipio.toLowerCase().includes(fm))&&(!fr||((i.rasgos+' '+i.descripcion).toLowerCase().includes(fr))));
+const l=$('lista');
+if(!lista.length){l.innerHTML='<p>Ningún indicio alcanza 95/100 con ese filtro. Los de menor puntaje no se muestran, para no difundir datos falsos.</p>';return}
+l.innerHTML=lista.map(i=>'<article class="indicio">'+(i.foto?'<img src="'+i.foto+'" alt="">':'')+'<div><span class="tag"></span><span class="tag rojo"></span><h3></h3><p class="desc"></p><p class="rasgos"></p><p class="extra"></p><p class="cruce"></p></div></article>').join('');
+[...l.children].forEach((el,idx)=>{const i=lista[idx];const tags=el.querySelectorAll('.tag');tags[0].textContent='Confianza '+i.confianza+'/100';tags[1].textContent=TIPOS[i.tipo]||i.tipo;
+el.querySelector('h3').textContent=i.nombre?('Podría corresponder a: '+i.nombre):'Persona sin identificar en el indicio';
+el.querySelector('.desc').textContent=i.descripcion;el.querySelector('.rasgos').textContent=i.rasgos?('Rasgos: '+i.rasgos):'';
+el.querySelector('.extra').textContent=[i.lugar,i.municipio,i.entidad,new Date(i.fechaVista).toLocaleString('es-MX')].filter(Boolean).join(' · ');
+el.querySelector('.cruce').textContent=i.coincidencia?('Cruce ≥95/100 con reporte aprobado: '+i.coincidencia.nombre+' ('+i.coincidencia.folio+'). No confirma identidad ni ubicación; verificar con familia y autoridad.'):'Sin cruce confirmado.';});}
+$('fEstado').onchange=pintar;$('fMunicipio').oninput=pintar;$('fRasgos').oninput=pintar;
+fetch('/api/indicios').then(r=>r.json()).then(d=>{TODOS=d.indicios||[];const estados=[...new Set(TODOS.map(i=>i.entidad).filter(Boolean))].sort();for(const e of estados){const o=document.createElement('option');o.value=e;o.textContent=e;$('fEstado').appendChild(o)}pintarMapa();pintar()}).catch(()=>{$('lista').innerHTML='<p>No se pudo cargar la lista.</p>';pintarMapa()});
+</script></body></html>
