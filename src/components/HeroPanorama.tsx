@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { ArrowUpRight, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Compass, ShieldCheck, Search, Megaphone, MapPin, Users, Heart } from 'lucide-react';
 import {
   IMAGE_ASSETS,
   MEXICO_STATES,
@@ -66,71 +66,83 @@ export function HeroPanorama({ onNavigate }: HeroPanoramaProps) {
 
   return (
     <div className="bg-[#FAF8F4]">
-      {/* Editorial Hero */}
-      <section className="mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 lg:px-8 lg:pt-14 lg:pb-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
-          <div className="flex flex-col justify-between lg:col-span-6">
-            <div>
-              <p className="text-xs font-medium text-[#5C5A55]">
-                Iniciativa humanitaria abierta · Piloto propuesto en Nuevo León
-              </p>
-              <h1 className="mt-4 font-serif text-[clamp(2.25rem,4vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[#1B1E23]">
-                Inteligencia humanitaria para apoyar a las familias que buscan
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#43423E]">
-                DondeEstás acompaña a las familias, organiza pistas y ayuda a dar visibilidad responsable a los casos. La tecnología trabaja detrás; al frente hay una experiencia sencilla, humana y respetuosa. La iniciativa ciudadana complementa, pero no sustituye, la búsqueda oficial.
-              </p>
+      {/* SOSmx citizen-first landing hero */}
+      <section className="relative isolate overflow-hidden bg-[#f8f7f4]">
+        <div className="absolute inset-0 -z-10 opacity-25">
+          <img src={IMAGE_ASSETS.hero} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f8f7f4] via-[#f8f7f4]/95 to-[#f8f7f4]/65" />
+        </div>
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:px-8 lg:pb-20 lg:pt-16">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#d9e1e8] bg-white/85 px-3 py-1.5 text-[11px] font-bold tracking-[.12em] text-[#173653] shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#b52c3b]" /> RED CIUDADANA · MÉXICO
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('ia')}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#1B3B5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#132B47] cursor-pointer whitespace-nowrap"
-              >
-                Abrir asistente para familias
+            <div className="mt-5 flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#173653] text-white shadow-lg"><MapPin className="h-7 w-7" /></span>
+              <div className="text-[clamp(2.4rem,5vw,4.4rem)] font-black leading-none tracking-[-.07em] text-[#142b43]">SOS<span className="text-[#c52d3d]">mx</span></div>
+            </div>
+            <p className="mt-3 text-sm font-semibold tracking-wide text-[#43556a]">BUSCA · CONECTA · ENCUENTRA</p>
+            <h1 className="mt-7 max-w-xl font-serif text-[clamp(2.45rem,4.8vw,4.25rem)] font-semibold leading-[1.04] tracking-[-.045em] text-[#172b40]">
+              Porque en México, nadie debería <span className="text-[#c52d3d]">desaparecer.</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-7 text-[#425064] sm:text-lg">
+              Una plataforma ciudadana para buscar personas, compartir información útil y acompañar a las familias. Tecnología avanzada detrás; ayuda clara y humana al frente.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={() => onNavigate('identidad')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#c52d3d] px-6 text-sm font-bold text-white shadow-[0_12px_28px_rgba(197,45,61,.22)] hover:bg-[#a92131]">
+                <Search className="h-4 w-4" /> Buscar a alguien
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('comunidad')}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#CFC9BC] bg-white px-5 py-2.5 text-sm font-medium text-[#1B1E23] transition-colors hover:bg-[#EFECE6] cursor-pointer whitespace-nowrap"
-              >
-                Compartir una alerta
+              <button type="button" onClick={() => onNavigate('reportar')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#cbd5df] bg-white/90 px-6 text-sm font-bold text-[#173653] shadow-sm hover:bg-white">
+                <Megaphone className="h-4 w-4" /> Necesito reportar
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('metodologia')}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#CFC9BC] bg-white px-5 py-2.5 text-sm font-medium text-[#1B1E23] transition-colors hover:bg-[#EFECE6] cursor-pointer whitespace-nowrap"
-              >
-                Conocer el proyecto
-              </button>
+            </div>
+            <div className="mt-7 flex items-center gap-2 text-xs font-medium text-[#526174]">
+              <ShieldCheck className="h-4 w-4 text-[#2f7258]" /> Tu información se trata con cuidado y respeto.
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <figure className="flex h-full flex-col">
-              <div className="relative h-72 w-full overflow-hidden rounded-lg border border-[#DED9CE] bg-[#EFECE6] sm:h-80 lg:h-full lg:min-h-[380px]">
-                {!heroImgError ? (
-                  <img
-                    src={IMAGE_ASSETS.hero}
-                    alt="Sierra Madre Oriental en Nuevo León al amanecer"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgError(true)}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#EFECE6] to-[#DED9CE] p-6 text-center">
-                    <Compass className="h-8 w-8 text-[#1B3B5F]" />
-                    <p className="mt-2 font-serif text-lg text-[#1B1E23]">FARO México · Sierra Madre Oriental</p>
-                  </div>
-                )}
+          <div className="relative mx-auto w-full max-w-[480px]">
+            <div className="absolute -inset-5 rounded-[2.8rem] bg-gradient-to-br from-[#dbe5ed] via-white to-[#f2dfe0] blur-xl" />
+            <div className="relative rounded-[2.3rem] border-[7px] border-[#172b40] bg-[#172b40] p-2 shadow-[0_30px_80px_rgba(20,43,67,.28)]">
+              <div className="overflow-hidden rounded-[1.65rem] bg-[#f8f9fb]">
+                <div className="flex items-center justify-between bg-white px-5 py-4">
+                  <div className="flex items-center gap-2 text-xl font-black tracking-tight text-[#172b40]">📍 SOS<span className="text-[#c52d3d]">mx</span></div>
+                  <span className="text-xs font-semibold text-[#536174]">Ayuda ciudadana</span>
+                </div>
+                <div className="bg-gradient-to-br from-[#173653] to-[#244d70] px-5 pb-6 pt-5 text-white">
+                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-white/70">Estamos contigo</p>
+                  <h2 className="mt-2 text-2xl font-bold leading-tight">¿Buscas a alguien?</h2>
+                  <p className="mt-1 text-sm text-white/80">Comienza con su nombre o dónde fue visto.</p>
+                  <button type="button" onClick={() => onNavigate('identidad')} className="mt-4 flex min-h-12 w-full items-center justify-between rounded-xl bg-white px-4 text-left text-sm text-[#657184] shadow-lg">
+                    <span>Nombre, edad o municipio…</span><span className="rounded-lg bg-[#c52d3d] p-2 text-white"><Search className="h-4 w-4" /></span>
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-3 p-4">
+                  {[
+                    {label:'Buscar personas',icon:Search,view:'identidad' as ViewId,color:'text-[#173f69]'},
+                    {label:'Reportar desaparición',icon:Megaphone,view:'reportar' as ViewId,color:'text-[#c52d3d]'},
+                    {label:'Compartir información',icon:Users,view:'comunidad' as ViewId,color:'text-[#27765d]'},
+                    {label:'Mapa nacional',icon:MapPin,view:'satelite' as ViewId,color:'text-[#c52d3d]'}
+                  ].map(item => <button key={item.label} type="button" onClick={() => onNavigate(item.view)} className="flex min-h-[112px] flex-col items-center justify-center gap-2 rounded-2xl border border-[#e0e5eb] bg-white p-3 text-center shadow-[0_4px_16px_rgba(23,43,64,.05)] hover:border-[#9db0c3]"><item.icon className={`h-7 w-7 ${item.color}`} /><span className="text-xs font-bold leading-tight text-[#24384e]">{item.label}</span></button>)}
+                </div>
+                <div className="mx-4 mb-4 flex items-center gap-3 rounded-xl bg-[#eaf1ed] p-3 text-[#24513f]">
+                  <ShieldCheck className="h-6 w-6 shrink-0" />
+                  <div><p className="text-xs font-bold">Apoyo con tecnología inteligente</p><p className="mt-0.5 text-[10px] leading-4">Organiza datos y ayuda a encontrar coincidencias para revisión.</p></div>
+                </div>
+                <div className="px-4 pb-4"><p className="mb-2 text-xs font-bold text-[#25384d]">Estamos aquí para ayudar</p><div className="flex items-center gap-2 text-[10px] text-[#647184]"><Heart className="h-3.5 w-3.5 text-[#c52d3d]" /> Una comunidad que no deja de buscar.</div></div>
               </div>
-              <figcaption className="mt-2.5 font-serif text-xs italic text-[#5C5A55]">
-                Fig. 1 — Sierra Madre Oriental, Nuevo León. Entidad propuesta para iniciar el programa piloto junto con colectivos y especialistas.
-              </figcaption>
-            </figure>
+            </div>
           </div>
         </div>
+        <div className="border-y border-[#e0e5eb] bg-[#142b43] text-white">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-6 sm:px-6 md:grid-cols-4 lg:px-8">
+            <div className="flex items-center gap-3"><Search className="h-6 w-6 text-[#f0b9bd]" /><span className="text-xs font-semibold leading-4">Búsqueda de personas</span></div>
+            <div className="flex items-center gap-3"><ShieldCheck className="h-6 w-6 text-[#b9d8c8]" /><span className="text-xs font-semibold leading-4">Información protegida</span></div>
+            <div className="flex items-center gap-3"><MapPin className="h-6 w-6 text-[#f0b9bd]" /><span className="text-xs font-semibold leading-4">Cobertura nacional</span></div>
+            <div className="flex items-center gap-3"><Users className="h-6 w-6 text-[#b9d8c8]" /><span className="text-xs font-semibold leading-4">Apoyo ciudadano</span></div>
+          </div>
+        </div>
+      </section>
 
         {/* Operational Utility Ribbon */}
         <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[#DED9CE] py-6 sm:grid-cols-2 lg:grid-cols-4">
